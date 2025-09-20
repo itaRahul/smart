@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Loan Management & EMI Calculator - Track personal loans, home loans, credit cards, calculate EMIs, and manage debt with repayment schedules and analytics." />
+  <title>Loan Management & EMI Calculator - Finsmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="finsmart.css">
+  <style>
+    /* Premium Design */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+    
+    .logo { font-size: 2rem; font-weight: 300; color: #ffffff; margin-bottom: 8px; }
+    
+    .controls {
+      display: flex;
+      gap: 24px;
+      position: absolute; top: 20px; right: 0;
+      
+      
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    
+    .btn:hover { background: rgba(255,255,255,0.05); }
+    
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 60px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .nav-link { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 0.01em; transition: color 0.3s ease, transform 0.3s ease; padding: 8px 4px; position: relative; display: inline-block; }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -10px; height: 2px; width: 100%; background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+    .nav-link:hover, .nav-link.active { color: #ffffff; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    
+    .card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+    }
+    
+    .card:hover { background: rgba(255,255,255,0.03); }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    
+    .form .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+      width: auto;
+    }
+    
+    .input {
+      padding: 16px 20px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.02);
+    }
+    
+    .input::placeholder { color: rgba(255,255,255,0.4); }
+    
+    select option { background: #1a1a1a; color: #ffffff; }
+    
+    .loan-item { background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px; margin-bottom: 16px; transition: all 0.35s ease; position: relative; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+    .loan-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #667eea, rgba(102,126,234,0.2)); transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease; }
+    .loan-item:hover { background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.14); }
+    .loan-item:hover::before { transform: scaleY(1); }
+    
+    .loan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .loan-name { font-size: 16px; font-weight: 500; }
+    .loan-amount { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 12px 0;
+      position: relative;
+    }
+    .progress-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transform: translateX(-100%); animation: shimmer 2.2s infinite; pointer-events: none; }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00cc6a);
+      border-radius: 4px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .summary-card {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    .summary-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .summary-label {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+    }
+    
+    .positive { color: #00ff88; }
+    .negative { color: #ff4444; }
+    .warning { color: #ffa500; }
+    
+    /* Light Mode Styles */
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary,
+    .light-mode .btn-primary * {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+
+    .light-mode {
+      color: #000000 !important;
+    }
+    
+    .light-mode .card {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border: 1px solid rgba(0, 0, 0, 0.1) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input::placeholder {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
+    
+    .light-mode .btn {
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+    
+    .light-mode .nav-link {
+      color: rgba(0, 0, 0, 0.7) !important;
+    }
+    
+    .light-mode .nav-link:hover,
+    .light-mode .nav-link.active {
+    
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+      color: #000000 !important;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 24px; }
+      .form { grid-template-columns: 1fr; gap: 16px; }
+      .nav { flex-wrap: wrap; gap: 24px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <img src="Finsmart.png" alt="Finsmart - Smart Financial Management Platform Logo" class="logo" style="position: absolute; top: 20px; left: 0; max-height: 70px; width: auto;" />
+      <p class="tagline" style="position: absolute; top: 100px; left: 0; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; letter-spacing: 0.5px; font-size: 16px; margin: 0;">Smart Finance. Effortless Growth</p>
+      <div id="greeting" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 24px; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; color: rgba(255,255,255,0.9);">Welcome</div>
+      
+      <div class="controls">
+        <button onclick="toggleLogin()" class="btn btn-primary">👤 Account</button>
+        <button onclick="toggleDarkMode()" class="btn">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <a href="premium.html" class="nav-link">Overview</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="budget.html" class="nav-link">Budget</a>
+      <a href="investments.html" class="nav-link">Portfolio</a>
+      <a href="loans.html" class="nav-link active">Loans</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="goals.html" class="nav-link">Goals</a>
+      <a href="advanced.html" class="nav-link">Tools</a>
+      <a href="rewards.html" class="nav-link">Rewards</a>
+    </nav>
+
+    <!-- Loan Summary -->
+    <section class="summary-cards">
+      <div class="summary-card">
+        <div id="totalLoans" class="summary-value">₹0</div>
+        <div class="summary-label">Total Loans</div>
+      </div>
+      <div class="summary-card">
+        <div id="totalPaid" class="summary-value positive">₹0</div>
+        <div class="summary-label">Total Paid</div>
+      </div>
+      <div class="summary-card">
+        <div id="totalRemaining" class="summary-value warning">₹0</div>
+        <div class="summary-label">Remaining</div>
+      </div>
+      <div class="summary-card">
+        <div id="monthlyEMI" class="summary-value">₹0</div>
+        <div class="summary-label">Monthly EMI</div>
+      </div>
+    </section>
+
+    <!-- Add Loan -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🏦 Add Loan</h3>
+      
+      <form id="loanForm" class="form">
+        <input type="text" id="loanName" placeholder="Loan Name" required class="input" />
+        <select id="loanType" required class="input">
+          <option value="">Loan Type</option>
+          <option value="home">🏠 Home Loan</option>
+          <option value="car">🚗 Car Loan</option>
+          <option value="personal">👤 Personal Loan</option>
+          <option value="education">🎓 Education Loan</option>
+          <option value="business">💼 Business Loan</option>
+        </select>
+        <input type="number" id="loanAmount" placeholder="Loan Amount" required class="input" />
+        <input type="number" id="interestRate" placeholder="Interest Rate %" required class="input" />
+        <input type="number" id="loanTenure" placeholder="Tenure (months)" required class="input" />
+        <button type="submit" class="btn btn-primary">Add Loan</button>
+      </form>
+    </section>
+
+    <!-- Loans List -->
+    <div class="grid">
+      <section class="card">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">My Loans</h3>
+        <div id="loansList">
+          if (loans.length === 0) {
+            listEl.innerHTML = `
+              <div style="text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.4);">
+                <p style="font-size: 16px; font-weight: 300;">No loans added</p>
+                <p style="font-size: 16px; margin-top: 8px;">Add your first loan above</p>
+                <button onclick="scrollToLoanForm()" style="margin-top: 16px; padding: 10px 16px; background: rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; border-radius: 6px; cursor: pointer; font-size: 14px;">＋ Add Loan</button>
+              </div>
+            `;
+            return;
+          }
+        </div>
+      </section>
+
+      <!-- EMI Calculator -->
+      <section class="card">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🧮 EMI Calculator</h3>
+        
+        <div style="display: grid; gap: 16px; margin-bottom: 24px;">
+          <input type="number" id="calcAmount" placeholder="Loan Amount" class="input" />
+          <input type="number" id="calcRate" placeholder="Interest Rate %" class="input" />
+          <input type="number" id="calcTenure" placeholder="Tenure (months)" class="input" />
+          <button onclick="calculateEMI()" class="btn btn-primary">Calculate EMI</button>
+        </div>
+        
+        <div id="emiResult" style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 8px; display: none;">
+          <div style="display: grid; gap: 12px;">
+            <div>Monthly EMI: <span id="monthlyEMI" style="font-weight: 600; color: #00ff88;"></span></div>
+            <div>Total Amount: <span id="totalAmount" style="font-weight: 600;"></span></div>
+            <div>Total Interest: <span id="totalInterest" style="font-weight: 600; color: #ffa500;"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="finsmart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Ensure modal functions are available globally
+    window.toggleLogin = function() {
+      const isLoggedIn = localStorage.getItem('fs_logged_in') === 'true';
+      
+      if (isLoggedIn) {
+        logout();
+        return;
+      }
+      
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        if (modal.style.display === 'none' || modal.style.display === '') {
+          modal.style.display = 'flex';
+        } else {
+          modal.style.display = 'none';
+        }
+      }
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    window.showLogin = function() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    };
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    };
+
+    let loans = JSON.parse(localStorage.getItem('fs_loans') || '[]');
+
+    // Loan Functions
+    function addLoan(name, type, amount, rate, tenure) {
+      const monthlyRate = rate / 100 / 12;
+      const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, tenure) / (Math.pow(1 + monthlyRate, tenure) - 1);
+      
+      const loan = {
+        id: Date.now().toString() + Math.random().toString(36).slice(2),
+        name: name,
+        type: type,
+        amount: parseFloat(amount),
+        rate: parseFloat(rate),
+        tenure: parseInt(tenure),
+        emi: Math.round(emi),
+        paid: 0,
+        startDate: new Date().toISOString().split('T')[0],
+        payments: []
+      };
+      
+      loans.unshift(loan);
+      localStorage.setItem('fs_loans', JSON.stringify(loans));
+      renderLoans();
+      updateSummary();
+      showNotification('Loan Added', `${name} loan added successfully`, 'success');
+    }
+
+    function renderLoans() {
+      const listEl = document.getElementById('loansList');
+      
+      if (loans.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.4);">
+            <p style="font-size: 16px; font-weight: 300;">No loans added</p>
+            <p style="font-size: 16px; margin-top: 8px;">Add your first loan above</p>
+            <button onclick="scrollToLoanForm()" style="margin-top: 16px; padding: 10px 16px; background: rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; border-radius: 6px; cursor: pointer; font-size: 14px;">＋ Add Loan</button>
+          </div>
+        `;
+        return;
+      }
+      
+      listEl.innerHTML = loans.map((loan, index) => {
+        const totalAmount = loan.emi * loan.tenure;
+        const remaining = totalAmount - loan.paid;
+        const progress = (loan.paid / totalAmount) * 100;
+        const monthsRemaining = Math.ceil(remaining / loan.emi);
+        
+        return `
+          <div class="loan-item">
+            <div class="loan-header">
+              <div>
+                <div class="loan-name">${getTypeIcon(loan.type)} ${loan.name}</div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.6);">${loan.type.toUpperCase()} • ${loan.rate}% • ${loan.tenure} months</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button onclick="makePayment(${index})" style="background: rgba(0,255,136,0.2); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">💰 Pay EMI</button>
+                <button onclick="deleteLoan(${index})" style="background: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">🗑️ Delete</button>
+              </div>
+            </div>
+            
+            <div class="loan-amount">₹${loan.amount.toLocaleString()}</div>
+            
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${Math.min(progress, 100)}%"></div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 16px; color: rgba(255,255,255,0.7);">
+              <div>Paid: ₹${loan.paid.toLocaleString()}</div>
+              <div>Remaining: ₹${remaining.toLocaleString()}</div>
+              <div>Monthly EMI: ₹${loan.emi.toLocaleString()}</div>
+              <div>${monthsRemaining} months left</div>
+            </div>
+            
+            ${progress >= 100 ? '<div style="margin-top: 12px; padding: 8px; background: rgba(0,255,136,0.2); border-radius: 6px; text-align: center; color: #00ff88; font-weight: 600;">🎉 LOAN PAID OFF!</div>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getTypeIcon(type) {
+      const icons = {
+        'home': '🏠',
+        'car': '🚗',
+        'personal': '👤',
+        'education': '🎓',
+        'business': '💼'
+      };
+      return icons[type] || '🏦';
+    }
+
+    function makePayment(index) {
+      const loan = loans[index];
+      const amount = prompt(`Enter payment amount (EMI: ₹${loan.emi}):`);
+      
+      if (amount && !isNaN(amount) && parseFloat(amount) > 0) {
+        const paymentAmount = parseFloat(amount);
+        loan.paid += paymentAmount;
+        loan.payments.push({
+          amount: paymentAmount,
+          date: new Date().toISOString().split('T')[0]
+        });
+        
+        localStorage.setItem('fs_loans', JSON.stringify(loans));
+        renderLoans();
+        updateSummary();
+        
+        const totalAmount = loan.emi * loan.tenure;
+        if (loan.paid >= totalAmount) {
+          showNotification('Loan Paid Off! 🎉', `Congratulations! ${loan.name} is fully paid!`, 'success');
+        } else {
+          showNotification('Payment Recorded', `₹${paymentAmount} payment recorded`, 'success');
+        }
+      }
+    }
+
+    function deleteLoan(index) {
+      if (confirm('Delete this loan?')) {
+        loans.splice(index, 1);
+        localStorage.setItem('fs_loans', JSON.stringify(loans));
+        renderLoans();
+        updateSummary();
+        showNotification('Loan Deleted', 'Loan removed successfully', 'info');
+      }
+    }
+
+    function updateSummary() {
+      const totalLoans = loans.reduce((sum, loan) => sum + loan.amount, 0);
+      const totalPaid = loans.reduce((sum, loan) => sum + loan.paid, 0);
+      const totalAmount = loans.reduce((sum, loan) => sum + (loan.emi * loan.tenure), 0);
+      const totalRemaining = totalAmount - totalPaid;
+      const monthlyEMI = loans.reduce((sum, loan) => {
+        const totalLoanAmount = loan.emi * loan.tenure;
+        return loan.paid < totalLoanAmount ? sum + loan.emi : sum;
+      }, 0);
+      
+      document.getElementById('totalLoans').textContent = `₹${totalLoans.toLocaleString()}`;
+      document.getElementById('totalPaid').textContent = `₹${totalPaid.toLocaleString()}`;
+      document.getElementById('totalRemaining').textContent = `₹${totalRemaining.toLocaleString()}`;
+      document.getElementById('monthlyEMI').textContent = `₹${monthlyEMI.toLocaleString()}`;
+    }
+
+    function calculateEMI() {
+      const amount = parseFloat(document.getElementById('calcAmount').value);
+      const rate = parseFloat(document.getElementById('calcRate').value);
+      const tenure = parseInt(document.getElementById('calcTenure').value);
+      
+      if (!amount || !rate || !tenure) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const monthlyRate = rate / 100 / 12;
+      const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, tenure) / (Math.pow(1 + monthlyRate, tenure) - 1);
+      const totalAmount = emi * tenure;
+      const totalInterest = totalAmount - amount;
+      
+      document.getElementById('monthlyEMI').textContent = `₹${Math.round(emi).toLocaleString()}`;
+      document.getElementById('totalAmount').textContent = `₹${Math.round(totalAmount).toLocaleString()}`;
+      document.getElementById('totalInterest').textContent = `₹${Math.round(totalInterest).toLocaleString()}`;
+      
+      document.getElementById('emiResult').style.display = 'block';
+    }
+
+    // Form Handler
+    document.getElementById('loanForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('loanName').value;
+      const type = document.getElementById('loanType').value;
+      const amount = document.getElementById('loanAmount').value;
+      const rate = document.getElementById('interestRate').value;
+      const tenure = document.getElementById('loanTenure').value;
+      
+      if (!name || !type || !amount || !rate || !tenure) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      addLoan(name, type, amount, rate, tenure);
+      this.reset();
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      renderLoans();
+      updateSummary();
+    });
+  </script>
+  <!-- Login Modal -->
+  <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="modalContent" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); padding: 60px 50px; width: 90%; max-width: 450px; opacity: 1; transform: translateY(0) scale(1); transition: all 0.4s ease-out; position: relative;">
+      <span onclick="closeLoginModal()" style="position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: rgba(255,255,255,0.6); font-weight: 300;">&times;</span>
+      <div style="display: flex; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <button id="loginTab" onclick="showLogin()" style="flex: 1; padding: 16px; background: none; border: none; color: #ffffff; cursor: pointer; border-bottom: 2px solid #ffffff; font-size: 16px; font-weight: 500;">Sign In</button>
+        <button id="registerTab" onclick="showRegister()" style="flex: 1; padding: 16px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500;">Sign Up</button>
+      </div>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="email" id="loginEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="loginPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Sign In</button>
+      </form>
+      <form id="registerForm" style="display: none; flex-direction: column; gap: 20px;">
+        <input type="text" id="registerName" placeholder="Full Name" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="email" id="registerEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="registerPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Financial Analytics & Insights - Track your financial health score, view spending trends, analyze cash flow, and get personalized recommendations with interactive charts." />
+  <title>Analytics - Finsmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="finsmart.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "liga" 1, "kern" 1;
+    }
+
+    /* Light mode overrides */
+    body.light-mode {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    body.light-mode .logo {
+      color: #000000 !important;
+    }
+
+    body.light-mode .tagline {
+      color: rgba(0,0,0,0.7) !important;
+    }
+
+    body.light-mode .btn {
+      color: #000000 !important;
+      border-color: rgba(0,0,0,0.15) !important;
+    }
+
+    body.light-mode .btn:hover {
+      background: rgba(0,0,0,0.05) !important;
+      border-color: rgba(0,0,0,0.25) !important;
+    }
+
+    body.light-mode .nav-link {
+      color: rgba(0,0,0,0.7) !important;
+    }
+
+    body.light-mode .nav-link:hover,
+    body.light-mode .nav-link.active {
+      color: #000000 !important;
+    }
+
+    body.light-mode .metric-label {
+      color: rgba(0,0,0,0.6) !important;
+    }
+
+    body.light-mode .metric-value {
+      color: #000000 !important;
+    }
+
+    /* Additional light mode overrides for all white text elements */
+    body.light-mode #greeting {
+      color: rgba(0,0,0,0.9) !important;
+    }
+
+    body.light-mode h3,
+    body.light-mode h4 {
+      color: rgba(0,0,0,0.8) !important;
+    }
+
+    body.light-mode .metric-change {
+      color: inherit !important;
+    }
+
+    body.light-mode div[style*="color: rgba(255,255,255"] {
+      color: rgba(0,0,0,0.7) !important;
+    }
+
+    body.light-mode div[style*="color: #ffffff"] {
+      color: #000000 !important;
+    }
+
+    body.light-mode span[style*="color: rgba(255,255,255"] {
+      color: rgba(0,0,0,0.7) !important;
+    }
+
+    /* Light mode overrides for Sign In/Sign Up modal */
+    body.light-mode #loginModal {
+      background: rgba(255,255,255,0.8) !important;
+    }
+
+    body.light-mode #modalContent {
+      background: #ffffff !important;
+      border-color: rgba(0,0,0,0.1) !important;
+    }
+
+    body.light-mode #modalContent span {
+      color: rgba(0,0,0,0.6) !important;
+    }
+
+    body.light-mode #loginTab,
+    body.light-mode #registerTab {
+      color: #000000 !important;
+      border-bottom-color: #000000 !important;
+    }
+
+    body.light-mode #registerTab {
+      color: rgba(0,0,0,0.5) !important;
+      border-bottom-color: transparent !important;
+    }
+
+    body.light-mode #loginForm input,
+    body.light-mode #registerForm input {
+      background: rgba(0,0,0,0.05) !important;
+      border-color: rgba(0,0,0,0.1) !important;
+      color: #000000 !important;
+    }
+
+    body.light-mode #loginForm input::placeholder,
+    body.light-mode #registerForm input::placeholder {
+      color: rgba(0,0,0,0.5) !important;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    
+    .header { 
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+    
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    
+    .tagline { 
+       font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; 
+       font-weight: 300; 
+       font-size: 16px; 
+       margin: 0;
+       color: rgba(255,255,255,0.7);
+       letter-spacing: 0.5px;
+     }
+    
+    .controls {
+      display: flex;
+      gap: 24px;
+      position: absolute; top: 20px; right: 0;
+      align-items: center;
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.25);
+    }
+    
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(255,255,255,0.9);
+    }
+     
+     .btn:active {
+       transform: translateY(0) scale(0.98);
+       transition: all 0.1s ease;
+     }
+     
+     .btn-primary {
+       background: #ffffff;
+       color: #000000;
+       border-color: #ffffff;
+       box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+     }
+     
+     .btn-primary:hover {
+       background: rgba(255,255,255,0.95);
+       transform: translateY(-2px) scale(1.05);
+       box-shadow: 0 12px 30px rgba(255,255,255,0.3);
+     }
+    
+    .nav { 
+      display: flex; 
+      gap: 32px; 
+      justify-content: center; 
+      margin-bottom: 60px;
+      padding: 24px 0; 
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .nav-link { 
+      color: rgba(255,255,255,0.7); 
+      text-decoration: none; 
+      font-size: 16px; 
+      font-weight: 500; 
+      letter-spacing: 0.01em; 
+      transition: color 0.3s ease, transform 0.3s ease; 
+      padding: 8px 4px; 
+      position: relative; 
+      display: inline-block; 
+    }
+    
+    .nav-link::after { 
+      content: ""; 
+      position: absolute; 
+      left: 0; 
+      bottom: -10px; 
+      height: 2px; 
+      width: 100%; 
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0)); 
+      transform: scaleX(0); 
+      transform-origin: left; 
+      transition: transform 0.35s ease; 
+    }
+    
+    .nav-link:hover, .nav-link.active { 
+      color: #ffffff; 
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after { 
+      transform: scaleX(1); 
+    }
+    
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .metric-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+
+    .metric-card:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+      border-color: rgba(255,255,255,0.14);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+    }
+
+    .metric-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .metric-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .metric-value.income {
+      color: #4ade80;
+    }
+
+    .metric-value.expense {
+      color: #f87171;
+    }
+
+    .metric-change {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .metric-change.positive {
+      color: #4ade80;
+    }
+
+    .metric-change.negative {
+      color: #f87171;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+
+    .card:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+      border-color: rgba(255,255,255,0.14);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Animation Classes */
+    .animate-fadeInUp {
+      animation: fadeInUp 0.4s ease-out forwards;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-slideInLeft {
+      animation: slideInLeft 0.4s ease-out forwards;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-bounceIn {
+      animation: bounceIn 0.4s ease-out forwards;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .animate-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    .animate-glow {
+       animation: glow 2s ease-in-out infinite alternate;
+     }
+
+     .content {
+       padding: 40px;
+       flex: 1;
+     }
+
+     /* Animation Keyframes */
+     @keyframes fadeInUp {
+       from {
+         opacity: 0;
+         transform: translateY(30px);
+       }
+       to {
+         opacity: 1;
+         transform: translateY(0);
+       }
+     }
+
+     @keyframes slideInLeft {
+       from {
+         opacity: 0;
+         transform: translateX(-30px);
+       }
+       to {
+         opacity: 1;
+         transform: translateX(0);
+       }
+     }
+
+     @keyframes bounceIn {
+       from {
+         opacity: 0;
+         transform: scale(0.9);
+       }
+       to {
+         opacity: 1;
+         transform: scale(1);
+       }
+     }
+
+     @keyframes pulse {
+       0%, 100% {
+         opacity: 1;
+       }
+       50% {
+         opacity: 0.7;
+       }
+     }
+
+     @keyframes glow {
+       from {
+         box-shadow: 0 0 20px rgba(255,255,255,0.1);
+       }
+       to {
+         box-shadow: 0 0 30px rgba(255,255,255,0.2);
+       }
+     }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Elegant Header -->
+    <header class="header">
+      <img src="Finsmart.png" alt="Finsmart - Smart Financial Management Platform Logo" class="logo" style="position: absolute; top: 20px; left: 0; max-height: 70px; width: auto;" />
+      <p class="tagline" style="position: absolute; top: 100px; left: 0; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; letter-spacing: 0.5px; font-size: 16px; margin: 0;">Smart Finance. Effortless Growth</p>
+      <div id="greeting" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 24px; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; color: rgba(255,255,255,0.9);">Welcome</div>
+      
+      <div class="controls">
+        <button onclick="toggleLogin()" class="btn btn-primary">👤 Account</button>
+        <button onclick="toggleDarkMode()" class="btn">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Sophisticated Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a href="premium.html" class="nav-link">Overview</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="budget.html" class="nav-link">Budget</a>
+      <a href="investments.html" class="nav-link">Portfolio</a>
+      <a href="loans.html" class="nav-link">Loans</a>
+      <a href="analytics.html" class="nav-link active" aria-current="page">Analytics</a>
+      <a href="goals.html" class="nav-link">Goals</a>
+      <a href="advanced.html" class="nav-link">Tools</a>
+      <a href="rewards.html" class="nav-link">Rewards</a>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="content animate-fadeInUp" style="animation-delay: 0.1s;">
+        <!-- Financial Overview Dashboard -->
+        <section class="card animate-fadeInUp" style="animation-delay: 0.2s;">
+         <h3 style="font-size: 20px; font-weight: 500; margin-bottom: 32px; color: rgba(255,255,255,0.9); display: flex; align-items: center; gap: 12px;">
+           <span style="font-size: 24px;">💼</span>
+           Financial Overview Dashboard
+         </h3>
+         
+         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px;">
+           <!-- Total Assets -->
+           <div style="background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(34, 197, 94, 0.05)); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 16px; padding: 24px; text-align: center; position: relative; overflow: hidden;">
+             <div style="position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(74, 222, 128, 0.1), transparent); opacity: 0.5;"></div>
+             <div style="position: relative; z-index: 1;">
+               <div style="font-size: 32px; margin-bottom: 12px;">💰</div>
+               <div style="font-size: 28px; font-weight: 700; color: #4ade80; margin-bottom: 8px;">₹8,45,000</div>
+               <div style="font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Total Assets</div>
+               <div style="font-size: 12px; color: #4ade80; font-weight: 500;">+15.2% this year</div>
+             </div>
+           </div>
+           
+           <!-- Net Worth -->
+           <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(124, 58, 237, 0.05)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 16px; padding: 24px; text-align: center; position: relative; overflow: hidden;">
+             <div style="position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent); opacity: 0.5;"></div>
+             <div style="position: relative; z-index: 1;">
+               <div style="font-size: 32px; margin-bottom: 12px;">💎</div>
+               <div style="font-size: 28px; font-weight: 700; color: #8b5cf6; margin-bottom: 8px;">₹7,25,000</div>
+               <div style="font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Net Worth</div>
+               <div style="font-size: 12px; color: #8b5cf6; font-weight: 500;">+22.8% this year</div>
+             </div>
+           </div>
+           
+           <!-- Investment Portfolio -->
+           <div style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.05)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 16px; padding: 24px; text-align: center; position: relative; overflow: hidden;">
+             <div style="position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(6, 182, 212, 0.1), transparent); opacity: 0.5;"></div>
+             <div style="position: relative; z-index: 1;">
+               <div style="font-size: 32px; margin-bottom: 12px;">📈</div>
+               <div style="font-size: 28px; font-weight: 700; color: #06b6d4; margin-bottom: 8px;">₹3,85,000</div>
+               <div style="font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Investments</div>
+               <div style="font-size: 12px; color: #06b6d4; font-weight: 500;">+18.5% returns</div>
+             </div>
+           </div>
+           
+           <!-- Emergency Fund -->
+           <div style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05)); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 16px; padding: 24px; text-align: center; position: relative; overflow: hidden;">
+             <div style="position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(251, 191, 36, 0.1), transparent); opacity: 0.5;"></div>
+             <div style="position: relative; z-index: 1;">
+               <div style="font-size: 32px; margin-bottom: 12px;">🛡️</div>
+               <div style="font-size: 28px; font-weight: 700; color: #fbbf24; margin-bottom: 8px;">₹1,20,000</div>
+               <div style="font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Emergency Fund</div>
+               <div style="font-size: 12px; color: #fbbf24; font-weight: 500;">6 months coverage</div>
+             </div>
+           </div>
+         </div>
+         
+         <!-- Quick Action Buttons -->
+         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+           <button onclick="showDetailedReport()" style="padding: 12px 24px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); color: #4ade80; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s ease;">
+             📊 View Detailed Report
+           </button>
+           <button onclick="showAddTransactionModal()" style="padding: 12px 24px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); color: #8b5cf6; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s ease;">
+             💰 Add Transaction
+           </button>
+           <button onclick="showSetGoalModal()" style="padding: 12px 24px; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: #06b6d4; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s ease;">
+             🎯 Set New Goal
+           </button>
+         </div>
+       </section>
+
+      <!-- Financial Health Score -->
+      <section class="card animate-slideInLeft" style="animation-delay: 0.3s;">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">💚 Financial Health Score</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: center;">
+          <div style="text-align: center;">
+            <div id="healthScore" style="font-size: 48px; font-weight: 700; color: #4ade80; margin-bottom: 8px;">85</div>
+            <div id="healthStatus" style="font-size: 16px; color: rgba(255,255,255,0.6);">Excellent</div>
+            <div style="width: 120px; height: 120px; border-radius: 50%; border: 8px solid rgba(74, 222, 128, 0.2); border-top-color: #4ade80; margin: 20px auto; position: relative;">
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px;">📊</div>
+            </div>
+          </div>
+          
+          <div>
+            <div style="margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: rgba(255,255,255,0.7);">Savings Rate</span>
+                <span id="savingsRateText" style="color: #4ade80;">25%</span>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; overflow: hidden;">
+                <div id="savingsRateBar" style="background: #4ade80; height: 100%; width: 75%; border-radius: 3px; transition: width 0.3s ease;"></div>
+              </div>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: rgba(255,255,255,0.7);">Debt Ratio</span>
+                <span id="debtRatioText" style="color: #fbbf24;">15%</span>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; overflow: hidden;">
+                <div id="debtRatioBar" style="background: #fbbf24; height: 100%; width: 15%; border-radius: 3px; transition: width 0.3s ease;"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: rgba(255,255,255,0.7);">Budget Adherence</span>
+                <span id="budgetAdherenceText" style="color: #4ade80;">92%</span>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; overflow: hidden;">
+                <div id="budgetAdherenceBar" style="background: #4ade80; height: 100%; width: 92%; border-radius: 3px; transition: width 0.3s ease;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Dashboard -->
+      <section class="dashboard animate-bounceIn" style="animation-delay: 0.4s;" role="region" aria-labelledby="analyticsTitle">
+        <h2 id="analyticsTitle" class="sr-only">Analytics Dashboard</h2>
+        <div class="metric-card">
+          <div class="metric-label">Monthly Income</div>
+          <div id="monthlyIncome" class="metric-value income" aria-label="Monthly income">₹45,000</div>
+          <div class="metric-change positive">+12% from last month</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-label">Monthly Expenses</div>
+          <div id="monthlyExpenses" class="metric-value expense" aria-label="Monthly expenses">₹32,500</div>
+          <div class="metric-change negative">+8% from last month</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-label">Net Savings</div>
+          <div id="netSavings" class="metric-value" aria-label="Net savings">₹12,500</div>
+          <div class="metric-change positive">+18% from last month</div>
+        </div>
+      </section>
+
+      <!-- Spending Trends -->
+      <section class="card animate-slideInLeft" style="animation-delay: 0.5s;">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📈 Spending Trends</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+          <div>
+            <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">Last 6 Months</h4>
+            <div id="spending-trends-chart" style="height: 200px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+              <!-- Interactive chart will be rendered here -->
+            </div>
+          </div>
+          
+          <div>
+            <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">Category Breakdown</h4>
+            <div id="category-donut-chart" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+              <!-- Interactive donut chart will be rendered here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cash Flow Analysis -->
+      <section class="card animate-fadeInUp" style="animation-delay: 0.6s;">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">💰 Cash Flow Analysis</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+          <div style="text-align: center; padding: 24px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 12px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">📈</div>
+            <div style="font-size: 24px; font-weight: 600; color: #4ade80; margin-bottom: 4px;">₹45,000</div>
+            <div style="color: rgba(255,255,255,0.6); font-size: 14px;">Total Income</div>
+          </div>
+          
+          <div style="text-align: center; padding: 24px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 12px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">📉</div>
+            <div style="font-size: 24px; font-weight: 600; color: #f87171; margin-bottom: 4px;">₹32,500</div>
+            <div style="color: rgba(255,255,255,0.6); font-size: 14px;">Total Expenses</div>
+          </div>
+          
+          <div style="text-align: center; padding: 24px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 12px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">💎</div>
+            <div style="font-size: 24px; font-weight: 600; color: #fbbf24; margin-bottom: 4px;">₹12,500</div>
+            <div style="color: rgba(255,255,255,0.6); font-size: 14px;">Net Savings</div>
+          </div>
+        </div>
+        
+        <div style="height: 200px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px; position: relative;">
+          <div style="position: absolute; top: 16px; left: 16px; font-size: 14px; color: rgba(255,255,255,0.6);">Monthly Cash Flow</div>
+          <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div style="width: 80%; height: 2px; background: rgba(255,255,255,0.1); position: relative;">
+              <div style="position: absolute; left: 0; top: -20px; width: 40px; height: 40px; background: #4ade80; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">📈</div>
+              <div style="position: absolute; right: 0; top: -20px; width: 40px; height: 40px; background: #fbbf24; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">💰</div>
+              <div style="position: absolute; left: 0; bottom: -30px; font-size: 12px; color: rgba(255,255,255,0.6);">Income</div>
+              <div style="position: absolute; right: 0; bottom: -30px; font-size: 12px; color: rgba(255,255,255,0.6);">Savings</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Financial Insights & Recommendations -->
+       <section class="card animate-slideInLeft" style="animation-delay: 0.7s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🧠 Smart Insights & Recommendations</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+           <div style="background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 12px; padding: 24px;">
+             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+               <div style="font-size: 24px;">✅</div>
+               <h4 style="font-size: 16px; font-weight: 500; color: #4ade80;">Great Progress!</h4>
+             </div>
+             <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.5;">You're saving 28% of your income this month. Keep up the excellent work!</p>
+           </div>
+           
+           <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 12px; padding: 24px;">
+             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+               <div style="font-size: 24px;">⚠️</div>
+               <h4 style="font-size: 16px; font-weight: 500; color: #fbbf24;">Watch Spending</h4>
+             </div>
+             <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.5;">Food expenses increased by 15% this month. Consider meal planning to optimize costs.</p>
+           </div>
+           
+           <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 12px; padding: 24px;">
+             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+               <div style="font-size: 24px;">💡</div>
+               <h4 style="font-size: 16px; font-weight: 500; color: #8b5cf6;">Investment Tip</h4>
+             </div>
+             <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.5;">With your current savings rate, consider investing ₹8,000 monthly in SIP for long-term growth.</p>
+           </div>
+           
+           <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 12px; padding: 24px;">
+             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+               <div style="font-size: 24px;">🎯</div>
+               <h4 style="font-size: 16px; font-weight: 500; color: #06b6d4;">Goal Update</h4>
+             </div>
+             <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.5;">You're 65% towards your emergency fund goal. Just ₹35,000 more to reach your target!</p>
+           </div>
+         </div>
+       </section>
+
+       <!-- Monthly vs Yearly Comparison -->
+       <section class="card animate-bounceIn" style="animation-delay: 0.8s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📊 Performance Comparison</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">This Month vs Last Month</h4>
+             <div>
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 16px;">
+                 <div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Income</div>
+                   <div style="font-size: 18px; font-weight: 600; color: #4ade80;">₹45,000</div>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 12px; color: #4ade80;">+12%</div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">vs ₹40,200</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 16px;">
+                 <div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Expenses</div>
+                   <div style="font-size: 18px; font-weight: 600; color: #f87171;">₹32,500</div>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 12px; color: #f87171;">+8%</div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">vs ₹30,100</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Savings</div>
+                   <div style="font-size: 18px; font-weight: 600; color: #fbbf24;">₹12,500</div>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 12px; color: #4ade80;">+18%</div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">vs ₹10,100</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">Year-to-Date Performance</h4>
+             <div style="text-align: center; padding: 32px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+               <div style="font-size: 48px; margin-bottom: 16px;">📈</div>
+               <div style="font-size: 32px; font-weight: 700; color: #4ade80; margin-bottom: 8px;">₹1,25,000</div>
+               <div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 16px;">Total Savings YTD</div>
+               <div style="display: flex; justify-content: center; gap: 16px;">
+                 <div style="text-align: center;">
+                   <div style="font-size: 18px; font-weight: 600; color: #ffffff;">₹5,40,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Income</div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 18px; font-weight: 600; color: #f87171;">₹4,15,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Expenses</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <!-- Budget vs Actual Analysis -->
+       <section class="card animate-fadeInUp" style="animation-delay: 0.9s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🎯 Budget vs Actual Spending</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">Category Performance</h4>
+             <div>
+               <div style="margin-bottom: 16px;">
+                 <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                   <span style="color: rgba(255,255,255,0.7);">Food & Dining</span>
+                   <span style="color: #4ade80;">Under Budget</span>
+                 </div>
+                 <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; position: relative;">
+                   <div style="background: #4ade80; height: 100%; width: 85%; border-radius: 4px;"></div>
+                   <div style="position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: rgba(255,255,255,0.5);"></div>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.6);">
+                   <span>₹8,500 / ₹10,000</span>
+                   <span>15% saved</span>
+                 </div>
+               </div>
+               
+               <div style="margin-bottom: 16px;">
+                 <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                   <span style="color: rgba(255,255,255,0.7);">Transportation</span>
+                   <span style="color: #fbbf24;">On Track</span>
+                 </div>
+                 <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; position: relative;">
+                   <div style="background: #fbbf24; height: 100%; width: 93%; border-radius: 4px;"></div>
+                   <div style="position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: rgba(255,255,255,0.5);"></div>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.6);">
+                   <span>₹6,200 / ₹6,500</span>
+                   <span>7% remaining</span>
+                 </div>
+               </div>
+               
+               <div style="margin-bottom: 16px;">
+                 <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                   <span style="color: rgba(255,255,255,0.7);">Shopping</span>
+                   <span style="color: #f87171;">Over Budget</span>
+                 </div>
+                 <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; position: relative;">
+                   <div style="background: #f87171; height: 100%; width: 120%; border-radius: 4px;"></div>
+                   <div style="position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: rgba(255,255,255,0.5);"></div>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.6);">
+                   <span>₹4,800 / ₹4,000</span>
+                   <span>20% over</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 16px; color: rgba(255,255,255,0.8);">Overall Budget Health</h4>
+             <div style="text-align: center; padding: 32px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 24px;">
+               <div style="width: 120px; height: 120px; border-radius: 50%; border: 8px solid rgba(74, 222, 128, 0.2); border-top-color: #4ade80; margin: 0 auto 16px; position: relative;">
+                 <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; font-weight: 700; color: #4ade80;">92%</div>
+               </div>
+               <div style="font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 8px;">Budget Adherence</div>
+               <div style="font-size: 14px; color: #4ade80;">Excellent Control</div>
+             </div>
+             
+             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+               <div style="text-align: center; padding: 16px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                 <div style="font-size: 18px; font-weight: 600; color: #4ade80;">₹1,500</div>
+                 <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Under Budget</div>
+               </div>
+               <div style="text-align: center; padding: 16px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px;">
+                 <div style="font-size: 18px; font-weight: 600; color: #f87171;">₹800</div>
+                 <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Over Budget</div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <!-- Income vs Expenses Analysis -->
+       <section class="card animate-fadeInUp" style="animation-delay: 1.0s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📈 Income vs Expenses Analysis</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+           <!-- Monthly Comparison Chart -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Monthly Comparison</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px;">
+               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                 <div style="text-align: center;">
+                   <div style="font-size: 24px; font-weight: 700; color: #4ade80;">₹45,000</div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Total Income</div>
+                 </div>
+                 <div style="font-size: 24px; color: rgba(255,255,255,0.4);">vs</div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 24px; font-weight: 700; color: #f87171;">₹30,000</div>
+                   <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Total Expenses</div>
+                 </div>
+               </div>
+               
+               <!-- Visual Bar Chart -->
+               <div style="margin-bottom: 20px;">
+                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6); width: 60px;">Income</span>
+                   <div style="flex: 1; background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden;">
+                     <div style="background: #4ade80; height: 100%; width: 100%; border-radius: 6px;"></div>
+                   </div>
+                   <span style="font-size: 12px; color: #4ade80; width: 60px; text-align: right;">₹45,000</span>
+                 </div>
+                 <div style="display: flex; align-items: center; gap: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6); width: 60px;">Expenses</span>
+                   <div style="flex: 1; background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden;">
+                     <div style="background: #f87171; height: 100%; width: 67%; border-radius: 6px;"></div>
+                   </div>
+                   <span style="font-size: 12px; color: #f87171; width: 60px; text-align: right;">₹30,000</span>
+                 </div>
+               </div>
+               
+               <div style="text-align: center; padding: 16px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                 <div style="font-size: 18px; font-weight: 600; color: #4ade80;">₹15,000</div>
+                 <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Net Savings This Month</div>
+               </div>
+             </div>
+           </div>
+           
+           <!-- Trend Analysis -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">6-Month Trend</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px;">
+               <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px;">
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Jul</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 40px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 28px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Aug</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 42px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 32px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Sep</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 38px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 35px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Oct</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 44px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 30px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Nov</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 46px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 33px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+                 <div style="text-align: center;">
+                   <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">Dec</div>
+                   <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                     <div style="width: 16px; height: 45px; background: #4ade80; border-radius: 2px;"></div>
+                     <div style="width: 16px; height: 30px; background: #f87171; border-radius: 2px;"></div>
+                   </div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 16px;">
+                 <div style="display: flex; align-items: center; gap: 6px;">
+                   <div style="width: 12px; height: 12px; background: #4ade80; border-radius: 2px;"></div>
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Income</span>
+                 </div>
+                 <div style="display: flex; align-items: center; gap: 6px;">
+                   <div style="width: 12px; height: 12px; background: #f87171; border-radius: 2px;"></div>
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Expenses</span>
+                 </div>
+               </div>
+               
+               <div style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.6);">
+                 Average monthly savings: <span style="color: #4ade80; font-weight: 600;">₹13,500</span>
+               </div>
+             </div>
+           </div>
+         </div>
+         
+         <!-- Income & Expense Breakdown -->
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Income Sources</h4>
+             <div>
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #4ade80; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Primary Salary</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹40,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">88.9%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #fbbf24; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Freelance Work</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹3,500</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">7.8%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Investments</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹1,500</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">3.3%</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Expense Categories</h4>
+             <div>
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #f87171; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Essential Expenses</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹18,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">60.0%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #06b6d4; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Lifestyle & Fun</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹7,500</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">25.0%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #ec4899; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Miscellaneous</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹4,500</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">15.0%</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <!-- Detailed Spending Analysis -->
+       <section class="card animate-fadeInUp" style="animation-delay: 1.1s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📊 Detailed Spending Analysis</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+           <!-- Category Breakdown -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Spending by Category</h4>
+             <div>
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #4ade80; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Food & Dining</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹8,500</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">28.3%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #fbbf24; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Transportation</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹6,200</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">20.7%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #f87171; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Shopping</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹4,800</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">16.0%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #8b5cf6; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Utilities</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹3,200</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">10.7%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #06b6d4; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Entertainment</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹2,100</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">7.0%</div>
+                 </div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
+                 <div style="display: flex; align-items: center; gap: 12px;">
+                   <div style="width: 12px; height: 12px; background: #ec4899; border-radius: 50%;"></div>
+                   <span style="color: rgba(255,255,255,0.8);">Others</span>
+                 </div>
+                 <div style="text-align: right;">
+                   <div style="font-size: 16px; font-weight: 600; color: #ffffff;">₹5,200</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">17.3%</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <!-- Spending Trends -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Monthly Spending Trends</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; margin-bottom: 20px;">
+               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                 <span style="color: rgba(255,255,255,0.7);">This Month</span>
+                 <span style="font-size: 18px; font-weight: 600; color: #ffffff;">₹30,000</span>
+               </div>
+               <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 8px;">
+                 <div style="background: linear-gradient(90deg, #4ade80, #fbbf24); height: 100%; width: 75%; border-radius: 4px;"></div>
+               </div>
+               <div style="font-size: 12px; color: rgba(255,255,255,0.6);">75% of monthly budget used</div>
+             </div>
+             
+             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+               <div style="text-align: center; padding: 20px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                 <div style="font-size: 24px; margin-bottom: 8px;">📈</div>
+                 <div style="font-size: 16px; font-weight: 600; color: #4ade80;">+12%</div>
+                 <div style="font-size: 12px; color: rgba(255,255,255,0.6);">vs Last Month</div>
+               </div>
+               <div style="text-align: center; padding: 20px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 8px;">
+                 <div style="font-size: 24px; margin-bottom: 8px;">💰</div>
+                 <div style="font-size: 16px; font-weight: 600; color: #fbbf24;">₹10,000</div>
+                 <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Remaining Budget</div>
+               </div>
+             </div>
+           </div>
+         </div>
+         
+         <!-- Top Expenses & Insights -->
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Top Expenses This Month</h4>
+             <div>
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: #ffffff;">Grocery Shopping</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Food & Dining • Dec 15</div>
+                 </div>
+                 <div style="font-size: 16px; font-weight: 600; color: #f87171;">₹2,450</div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: #ffffff;">Fuel & Maintenance</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Transportation • Dec 12</div>
+                 </div>
+                 <div style="font-size: 16px; font-weight: 600; color: #f87171;">₹1,800</div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: #ffffff;">Online Shopping</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Shopping • Dec 10</div>
+                 </div>
+                 <div style="font-size: 16px; font-weight: 600; color: #f87171;">₹1,650</div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-bottom: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: #ffffff;">Electricity Bill</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Utilities • Dec 8</div>
+                 </div>
+                 <div style="font-size: 16px; font-weight: 600; color: #f87171;">₹1,200</div>
+               </div>
+               
+               <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;">
+                 <div>
+                   <div style="font-size: 14px; color: #ffffff;">Movie & Dinner</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Entertainment • Dec 5</div>
+                 </div>
+                 <div style="font-size: 16px; font-weight: 600; color: #f87171;">₹950</div>
+               </div>
+             </div>
+           </div>
+           
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Smart Insights</h4>
+             <div>
+               <div style="padding: 20px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 12px; margin-bottom: 16px;">
+                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                   <div style="font-size: 20px;">💡</div>
+                   <div style="font-size: 14px; font-weight: 600; color: #4ade80;">Spending Tip</div>
+                 </div>
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5;">You're spending 15% less on food this month. Consider allocating some savings to your emergency fund.</div>
+               </div>
+               
+               <div style="padding: 20px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 12px; margin-bottom: 16px;">
+                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                   <div style="font-size: 20px;">⚠️</div>
+                   <div style="font-size: 14px; font-weight: 600; color: #fbbf24;">Budget Alert</div>
+                 </div>
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5;">Shopping expenses are 20% over budget. Consider reviewing recent purchases.</div>
+               </div>
+               
+               <div style="padding: 20px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 12px;">
+                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                   <div style="font-size: 20px;">📊</div>
+                   <div style="font-size: 14px; font-weight: 600; color: #8b5cf6;">Trend Analysis</div>
+                 </div>
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5;">Your transportation costs have increased by 25% compared to last month. Check for recurring subscriptions.</div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <!-- Financial Reports & Summaries -->
+       <section class="card animate-fadeInUp" style="animation-delay: 1.2s;">
+         <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📋 Financial Reports & Summaries</h3>
+         
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+           <!-- Monthly Summary -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Monthly Financial Summary</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px;">
+               <div style="text-align: center; margin-bottom: 24px;">
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">December 2024</div>
+                 <div style="font-size: 28px; font-weight: 700; color: #4ade80;">₹15,000</div>
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Net Savings</div>
+               </div>
+               
+               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                 <div style="text-align: center; padding: 16px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                   <div style="font-size: 18px; font-weight: 600; color: #4ade80;">₹45,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Total Income</div>
+                 </div>
+                 <div style="text-align: center; padding: 16px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px;">
+                   <div style="font-size: 18px; font-weight: 600; color: #f87171;">₹30,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Total Expenses</div>
+                 </div>
+               </div>
+               
+               <div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Savings Rate</span>
+                   <span style="font-size: 12px; color: #4ade80; font-weight: 600;">33.3%</span>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Budget Adherence</span>
+                   <span style="font-size: 12px; color: #4ade80; font-weight: 600;">92%</span>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Emergency Fund Growth</span>
+                   <span style="font-size: 12px; color: #fbbf24; font-weight: 600;">+₹5,000</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <!-- Yearly Overview -->
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">2024 Year-to-Date Overview</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px;">
+               <div style="text-align: center; margin-bottom: 24px;">
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 8px;">January - December 2024</div>
+                 <div style="font-size: 28px; font-weight: 700; color: #4ade80;">₹1,62,000</div>
+                 <div style="font-size: 14px; color: rgba(255,255,255,0.6);">Total Savings YTD</div>
+               </div>
+               
+               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                 <div style="text-align: center; padding: 16px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                   <div style="font-size: 18px; font-weight: 600; color: #4ade80;">₹5,40,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Annual Income</div>
+                 </div>
+                 <div style="text-align: center; padding: 16px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px;">
+                   <div style="font-size: 18px; font-weight: 600; color: #f87171;">₹3,78,000</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Annual Expenses</div>
+                 </div>
+               </div>
+               
+               <div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Average Monthly Savings</span>
+                   <span style="font-size: 12px; color: #4ade80; font-weight: 600;">₹13,500</span>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 8px;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Best Savings Month</span>
+                   <span style="font-size: 12px; color: #4ade80; font-weight: 600;">October (₹18,500)</span>
+                 </div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+                   <span style="font-size: 12px; color: rgba(255,255,255,0.6);">Financial Goal Progress</span>
+                   <span style="font-size: 12px; color: #fbbf24; font-weight: 600;">81% Complete</span>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         
+         <!-- Detailed Reports -->
+         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Category Performance Report</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px;">
+               <div>
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px; margin-bottom: 8px;">
+                   <div>
+                     <div style="font-size: 14px; color: #ffffff; font-weight: 500;">Food & Dining</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">15% under budget</div>
+                   </div>
+                   <div style="text-align: right;">
+                     <div style="font-size: 14px; color: #4ade80; font-weight: 600;">Excellent</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">₹8,500 / ₹10,000</div>
+                   </div>
+                 </div>
+                 
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 8px; margin-bottom: 8px;">
+                   <div>
+                     <div style="font-size: 14px; color: #ffffff; font-weight: 500;">Transportation</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">5% under budget</div>
+                   </div>
+                   <div style="text-align: right;">
+                     <div style="font-size: 14px; color: #fbbf24; font-weight: 600;">Good</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">₹6,200 / ₹6,500</div>
+                   </div>
+                 </div>
+                 
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px; margin-bottom: 8px;">
+                   <div>
+                     <div style="font-size: 14px; color: #ffffff; font-weight: 500;">Shopping</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">20% over budget</div>
+                   </div>
+                   <div style="text-align: right;">
+                     <div style="font-size: 14px; color: #f87171; font-weight: 600;">Needs Attention</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">₹4,800 / ₹4,000</div>
+                   </div>
+                 </div>
+                 
+                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 8px;">
+                   <div>
+                     <div style="font-size: 14px; color: #ffffff; font-weight: 500;">Utilities</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">On target</div>
+                   </div>
+                   <div style="text-align: right;">
+                     <div style="font-size: 14px; color: #8b5cf6; font-weight: 600;">Perfect</div>
+                     <div style="font-size: 12px; color: rgba(255,255,255,0.6);">₹3,200 / ₹3,200</div>
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+           
+           <div>
+             <h4 style="font-size: 16px; font-weight: 400; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Financial Goals & Milestones</h4>
+             <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px;">
+               <div>
+                 <div style="margin-bottom: 16px;">
+                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                     <span style="font-size: 14px; color: rgba(255,255,255,0.8);">Emergency Fund Goal</span>
+                     <span style="font-size: 14px; color: #4ade80; font-weight: 600;">85%</span>
+                   </div>
+                   <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
+                     <div style="background: #4ade80; height: 100%; width: 85%; border-radius: 4px;"></div>
+                   </div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">₹85,000 / ₹1,00,000</div>
+                 </div>
+                 
+                 <div style="margin-bottom: 16px;">
+                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                     <span style="font-size: 14px; color: rgba(255,255,255,0.8);">Investment Portfolio</span>
+                     <span style="font-size: 14px; color: #fbbf24; font-weight: 600;">72%</span>
+                   </div>
+                   <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
+                     <div style="background: #fbbf24; height: 100%; width: 72%; border-radius: 4px;"></div>
+                   </div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">₹1,44,000 / ₹2,00,000</div>
+                 </div>
+                 
+                 <div style="margin-bottom: 16px;">
+                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                     <span style="font-size: 14px; color: rgba(255,255,255,0.8);">Vacation Fund</span>
+                     <span style="font-size: 14px; color: #8b5cf6; font-weight: 600;">45%</span>
+                   </div>
+                   <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
+                     <div style="background: #8b5cf6; height: 100%; width: 45%; border-radius: 4px;"></div>
+                   </div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">₹22,500 / ₹50,000</div>
+                 </div>
+                 
+                 <div style="text-align: center; padding: 16px; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: 8px;">
+                   <div style="font-size: 16px; font-weight: 600; color: #4ade80; margin-bottom: 4px;">🎯 Next Milestone</div>
+                   <div style="font-size: 12px; color: rgba(255,255,255,0.6);">Complete Emergency Fund in 2 months</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+ 
+      </div>
+  </div>
+
+  <script src="finsmart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Ensure modal functions are available globally
+    window.toggleLogin = function() {
+      const isLoggedIn = localStorage.getItem('fs_logged_in') === 'true';
+      
+      if (isLoggedIn) {
+        logout();
+        return;
+      }
+      
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        if (modal.style.display === 'none' || modal.style.display === '') {
+          modal.style.display = 'flex';
+        } else {
+          modal.style.display = 'none';
+        }
+      }
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    window.showLogin = function() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    };
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    };
+
+    // Add missing toggleDarkMode function
+    window.toggleDarkMode = function() {
+      const isDarkMode = localStorage.getItem('fs_dark_mode') !== 'false';
+      const newMode = !isDarkMode;
+      
+      localStorage.setItem('fs_dark_mode', newMode.toString());
+      
+      if (newMode) {
+        // Switch to dark mode
+        document.body.classList.remove('light-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.body.style.setProperty('background', '#0a0a0a', 'important');
+        document.body.style.setProperty('color', '#ffffff', 'important');
+        document.documentElement.style.setProperty('--bg-primary', '#0a0a0a');
+        document.documentElement.style.setProperty('--text-primary', '#ffffff');
+        document.documentElement.style.setProperty('--fs-bg', '#0a0a0a');
+        document.documentElement.style.setProperty('--fs-text', '#ffffff');
+        const themeBtn = document.querySelector('button[onclick="toggleDarkMode()"]');
+        if (themeBtn) {
+          themeBtn.textContent = '☀️ Light Mode';
+        }
+      } else {
+        // Switch to light mode
+        document.body.classList.add('light-mode');
+        document.documentElement.classList.add('light-mode');
+        document.body.style.setProperty('background', '#FBFBFB', 'important');
+        document.body.style.setProperty('color', '#000000', 'important');
+        document.documentElement.style.setProperty('--bg-primary', '#FBFBFB');
+        document.documentElement.style.setProperty('--text-primary', '#000000');
+        document.documentElement.style.setProperty('--fs-bg', '#FBFBFB');
+        document.documentElement.style.setProperty('--fs-text', '#000000');
+        const themeBtn = document.querySelector('button[onclick="toggleDarkMode()"]');
+        if (themeBtn) {
+          themeBtn.textContent = '🌙 Dark Mode';
+        }
+      }
+    };
+
+    // Initialize theme on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('fs_dark_mode');
+      if (savedTheme === 'false') {
+        document.body.classList.add('light-mode');
+        document.documentElement.classList.add('light-mode');
+        document.body.style.setProperty('background', '#FBFBFB', 'important');
+        document.body.style.setProperty('color', '#000000', 'important');
+        document.documentElement.style.setProperty('--bg-primary', '#FBFBFB');
+        document.documentElement.style.setProperty('--text-primary', '#000000');
+        document.documentElement.style.setProperty('--fs-bg', '#FBFBFB');
+        document.documentElement.style.setProperty('--fs-text', '#000000');
+        const themeBtn = document.querySelector('button[onclick="toggleDarkMode()"]');
+        if (themeBtn) {
+          themeBtn.textContent = '🌙 Dark Mode';
+        }
+      }
+    });
+  </script>
+  
+  <!-- Login Modal -->
+  <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="modalContent" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); padding: 60px 50px; width: 90%; max-width: 450px; opacity: 1; transform: translateY(0) scale(1); transition: all 0.4s ease-out; position: relative;">
+      <span onclick="closeLoginModal()" style="position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: rgba(255,255,255,0.6); font-weight: 300;">&times;</span>
+      <div style="display: flex; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <button id="loginTab" onclick="showLogin()" style="flex: 1; padding: 16px; background: none; border: none; color: #ffffff; cursor: pointer; border-bottom: 2px solid #ffffff; font-size: 16px; font-weight: 500;">Sign In</button>
+        <button id="registerTab" onclick="showRegister()" style="flex: 1; padding: 16px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500;">Sign Up</button>
+      </div>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="email" id="loginEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="loginPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Sign In</button>
+      </form>
+      <form id="registerForm" style="display: none; flex-direction: column; gap: 20px;">
+        <input type="text" id="registerName" placeholder="Full Name" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="email" id="registerEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="registerPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <!-- Add Transaction Modal -->
+  <div id="addTransactionModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: #1a1a1a; padding: 32px; border-radius: 16px; width: 90%; max-width: 500px; border: 1px solid rgba(255,255,255,0.1);">
+      <h3 style="color: #ffffff; margin-bottom: 24px; font-size: 24px;">💰 Add Transaction</h3>
+      <form id="transactionForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <select id="transactionType" style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input type="number" id="transactionAmount" placeholder="Amount (₹)" required style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="text" id="transactionDescription" placeholder="Description" required style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <select id="transactionCategory" style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+        <div style="display: flex; gap: 12px; margin-top: 16px;">
+          <button type="submit" style="flex: 1; padding: 12px; background: #4ade80; color: #000000; border: none; border-radius: 8px; font-weight: 500; cursor: pointer;">Add Transaction</button>
+          <button type="button" onclick="closeAddTransactionModal()" style="flex: 1; padding: 12px; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-weight: 500; cursor: pointer;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Set Goal Modal -->
+  <div id="setGoalModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: #1a1a1a; padding: 32px; border-radius: 16px; width: 90%; max-width: 500px; border: 1px solid rgba(255,255,255,0.1);">
+      <h3 style="color: #ffffff; margin-bottom: 24px; font-size: 24px;">🎯 Set New Goal</h3>
+      <form id="goalForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="text" id="goalName" placeholder="Goal Name" required style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="number" id="goalAmount" placeholder="Target Amount (₹)" required style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="date" id="goalDate" required style="padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <div style="display: flex; gap: 12px; margin-top: 16px;">
+          <button type="submit" style="flex: 1; padding: 12px; background: #06b6d4; color: #000000; border: none; border-radius: 8px; font-weight: 500; cursor: pointer;">Set Goal</button>
+          <button type="button" onclick="closeSetGoalModal()" style="flex: 1; padding: 12px; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-weight: 500; cursor: pointer;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detailed Report Modal -->
+  <div id="detailedReportModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: #1a1a1a; padding: 32px; border-radius: 16px; width: 90%; max-width: 800px; max-height: 80vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1);">
+      <h3 style="color: #ffffff; margin-bottom: 24px; font-size: 24px;">📊 Detailed Financial Report</h3>
+      <div id="reportContent" style="color: #ffffff;">
+        <!-- Report content will be populated by JavaScript -->
+      </div>
+      <button onclick="closeDetailedReportModal()" style="margin-top: 24px; padding: 12px 24px; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-weight: 500; cursor: pointer;">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Analytics Page Specific JavaScript - includes necessary functions from script.js
+    let goals = JSON.parse(localStorage.getItem('fs_goals') || '[]');
+    
+    // Essential functions from script.js
+    function save(key, value) {
+      localStorage.setItem('fs_' + key, JSON.stringify(value));
+    }
+    
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+    
+    function fmt(amount) {
+      return '₹' + Math.abs(amount).toLocaleString('en-IN');
+    }
+    
+    function getUserTransactions() {
+      const transactions = JSON.parse(localStorage.getItem('fs_transactions') || '[]');
+      const currentUser = JSON.parse(localStorage.getItem('fs_current_user') || 'null');
+      if (!currentUser) return [];
+      return transactions.filter(t => t.userId === currentUser.id);
+    }
+    
+    function getBalance() {
+      const transactions = getUserTransactions();
+      return transactions.reduce((sum, t) => {
+        return sum + (t.type === 'income' ? t.amount : -t.amount);
+      }, 0);
+    }
+    
+    function getMonthlyData() {
+      const transactions = getUserTransactions();
+      const now = new Date();
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+      
+      const monthlyTransactions = transactions.filter(t => {
+        const date = new Date(t.date);
+        return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
+      });
+      
+      const income = monthlyTransactions
+        .filter(t => t.type === 'income')
+        .reduce((sum, t) => sum + t.amount, 0);
+      
+      const expenses = monthlyTransactions
+        .filter(t => t.type === 'expense')
+        .reduce((sum, t) => sum + t.amount, 0);
+      
+      return { income, expenses };
+    }
+    
+    function addTransaction(type, amount, description, category) {
+      const currentUser = JSON.parse(localStorage.getItem('fs_current_user') || 'null');
+      if (!currentUser) return false;
+      
+      const transaction = {
+        id: uid(),
+        userId: currentUser.id,
+        type: type,
+        amount: amount,
+        description: description,
+        category: category,
+        date: new Date().toISOString()
+      };
+      
+      const transactions = JSON.parse(localStorage.getItem('fs_transactions') || '[]');
+      transactions.push(transaction);
+      localStorage.setItem('fs_transactions', JSON.stringify(transactions));
+      return true;
+    }
+    
+    function showNotification(title, message, type) {
+      // Simple notification - could be enhanced
+      alert(title + ': ' + message);
+    }
+
+    // Real-time data update function
+    function updateAnalyticsData() {
+      // Get current user from localStorage (already declared in script.js)
+      const user = JSON.parse(localStorage.getItem('fs_current_user') || 'null');
+      if (!user) return;
+      
+      const userTransactions = getUserTransactions();
+      const balance = getBalance();
+      const monthlyData = getMonthlyData();
+      
+      // Update financial metrics
+      document.getElementById('monthlyIncome').textContent = fmt(monthlyData.income);
+      document.getElementById('monthlyExpenses').textContent = fmt(monthlyData.expenses);
+      document.getElementById('netSavings').textContent = fmt(balance);
+      
+      // Calculate and update health score
+      updateHealthScore(userTransactions, balance, monthlyData);
+    }
+
+    // Calculate financial health score
+    function updateHealthScore(transactions, balance, monthlyData) {
+      let score = 50; // Base score
+      
+      // Savings rate (30% weight)
+      const savingsRate = monthlyData.income > 0 ? (balance / monthlyData.income) * 100 : 0;
+      if (savingsRate > 20) score += 25;
+      else if (savingsRate > 10) score += 15;
+      else if (savingsRate > 5) score += 10;
+      
+      // Expense management (25% weight)
+      if (monthlyData.expenses < monthlyData.income * 0.8) score += 20;
+      else if (monthlyData.expenses < monthlyData.income * 0.9) score += 10;
+      
+      // Transaction consistency (20% weight)
+      if (transactions.length > 10) score += 15;
+      else if (transactions.length > 5) score += 10;
+      
+      // Debt ratio (25% weight) - assuming low debt for now
+      score += 15;
+      
+      // Cap at 100
+      score = Math.min(100, Math.max(0, score));
+      
+      // Update UI
+      document.getElementById('healthScore').textContent = Math.round(score);
+      
+      // Update health status
+      const healthStatus = document.querySelector('#healthScore').nextElementSibling;
+      if (score >= 80) {
+        healthStatus.textContent = 'Excellent';
+        healthStatus.style.color = '#4ade80';
+      } else if (score >= 60) {
+        healthStatus.textContent = 'Good';
+        healthStatus.style.color = '#fbbf24';
+      } else if (score >= 40) {
+        healthStatus.textContent = 'Fair';
+        healthStatus.style.color = '#f97316';
+      } else {
+        healthStatus.textContent = 'Poor';
+        healthStatus.style.color = '#ef4444';
+      }
+      
+      // Update progress bars
+      updateProgressBars(savingsRate, score);
+    }
+
+    function updateProgressBars(savingsRate, healthScore) {
+       // Update savings rate
+       const savingsRateBar = document.getElementById('savingsRateBar');
+       const savingsRateText = document.getElementById('savingsRateText');
+       if (savingsRateBar && savingsRateText) {
+         const cappedSavingsRate = Math.min(100, Math.max(0, savingsRate));
+         savingsRateBar.style.width = cappedSavingsRate + '%';
+         savingsRateText.textContent = Math.round(cappedSavingsRate) + '%';
+         
+         // Update color based on savings rate
+         if (cappedSavingsRate >= 20) {
+           savingsRateBar.style.background = '#4ade80';
+           savingsRateText.style.color = '#4ade80';
+         } else if (cappedSavingsRate >= 10) {
+           savingsRateBar.style.background = '#fbbf24';
+           savingsRateText.style.color = '#fbbf24';
+         } else {
+           savingsRateBar.style.background = '#ef4444';
+           savingsRateText.style.color = '#ef4444';
+         }
+       }
+       
+       // Update debt ratio (keeping it low for now)
+       const debtRatioBar = document.getElementById('debtRatioBar');
+       const debtRatioText = document.getElementById('debtRatioText');
+       if (debtRatioBar && debtRatioText) {
+         const debtRatio = 15; // Placeholder - could be calculated from actual debt data
+         debtRatioBar.style.width = debtRatio + '%';
+         debtRatioText.textContent = debtRatio + '%';
+       }
+       
+       // Update budget adherence based on health score
+       const budgetAdherenceBar = document.getElementById('budgetAdherenceBar');
+       const budgetAdherenceText = document.getElementById('budgetAdherenceText');
+       if (budgetAdherenceBar && budgetAdherenceText) {
+         const budgetAdherence = Math.min(100, Math.max(0, healthScore + 10));
+         budgetAdherenceBar.style.width = budgetAdherence + '%';
+         budgetAdherenceText.textContent = Math.round(budgetAdherence) + '%';
+         
+         // Update color based on adherence
+         if (budgetAdherence >= 80) {
+           budgetAdherenceBar.style.background = '#4ade80';
+           budgetAdherenceText.style.color = '#4ade80';
+         } else if (budgetAdherence >= 60) {
+           budgetAdherenceBar.style.background = '#fbbf24';
+           budgetAdherenceText.style.color = '#fbbf24';
+         } else {
+           budgetAdherenceBar.style.background = '#ef4444';
+           budgetAdherenceText.style.color = '#ef4444';
+         }
+       }
+     }
+
+    // Button functions
+    function showDetailedReport() {
+      const modal = document.getElementById('detailedReportModal');
+      const content = document.getElementById('reportContent');
+      
+      const userTransactions = getUserTransactions();
+      const balance = getBalance();
+      const monthlyData = getMonthlyData();
+      
+      content.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 24px;">
+          <div style="background: rgba(74, 222, 128, 0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(74, 222, 128, 0.2);">
+            <h4 style="color: #4ade80; margin-bottom: 8px;">Total Balance</h4>
+            <div style="font-size: 24px; font-weight: 600;">${fmt(balance)}</div>
+          </div>
+          <div style="background: rgba(139, 92, 246, 0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(139, 92, 246, 0.2);">
+            <h4 style="color: #8b5cf6; margin-bottom: 8px;">Monthly Income</h4>
+            <div style="font-size: 24px; font-weight: 600;">${fmt(monthlyData.income)}</div>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.1); padding: 20px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.2);">
+            <h4 style="color: #ef4444; margin-bottom: 8px;">Monthly Expenses</h4>
+            <div style="font-size: 24px; font-weight: 600;">${fmt(monthlyData.expenses)}</div>
+          </div>
+        </div>
+        
+        <h4 style="margin-bottom: 16px;">Recent Transactions</h4>
+        <div style="max-height: 300px; overflow-y: auto;">
+          ${userTransactions.slice(-10).reverse().map(t => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px;">
+              <div>
+                <div style="font-weight: 500;">${t.description}</div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.6);">${t.category} • ${new Date(t.date).toLocaleDateString()}</div>
+              </div>
+              <div style="color: ${t.type === 'income' ? '#4ade80' : '#ef4444'}; font-weight: 600;">
+                ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      
+      modal.style.display = 'flex';
+    }
+
+    function showAddTransactionModal() {
+      document.getElementById('addTransactionModal').style.display = 'flex';
+    }
+
+    function showSetGoalModal() {
+      document.getElementById('setGoalModal').style.display = 'flex';
+    }
+
+    function closeDetailedReportModal() {
+      document.getElementById('detailedReportModal').style.display = 'none';
+    }
+
+    function closeAddTransactionModal() {
+      document.getElementById('addTransactionModal').style.display = 'none';
+    }
+
+    function closeSetGoalModal() {
+      document.getElementById('setGoalModal').style.display = 'none';
+    }
+
+    // Form handlers
+    document.getElementById('transactionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const type = document.getElementById('transactionType').value;
+      const amount = parseFloat(document.getElementById('transactionAmount').value);
+      const description = document.getElementById('transactionDescription').value;
+      const category = document.getElementById('transactionCategory').value;
+      
+      if (amount && description) {
+        addTransaction(type, amount, description, category);
+        updateAnalyticsData();
+        closeAddTransactionModal();
+        showNotification('Success', 'Transaction added successfully!', 'success');
+        
+        // Reset form
+        this.reset();
+      }
+    });
+
+    document.getElementById('goalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('goalName').value;
+      const amount = parseFloat(document.getElementById('goalAmount').value);
+      const date = document.getElementById('goalDate').value;
+      
+      if (name && amount && date) {
+        const goal = {
+          id: uid(),
+          name: name,
+          targetAmount: amount,
+          currentAmount: 0,
+          targetDate: date,
+          userId: JSON.parse(localStorage.getItem('fs_current_user') || 'null')?.id,
+          createdAt: new Date().toISOString()
+        };
+        
+        goals.push(goal);
+        localStorage.setItem('fs_goals', JSON.stringify(goals));
+        
+        closeSetGoalModal();
+        showNotification('Success', 'Goal set successfully!', 'success');
+        
+        // Reset form
+        this.reset();
+      }
+    });
+
+    // Initialize analytics when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Update data every 5 seconds for real-time feel
+      updateAnalyticsData();
+      setInterval(updateAnalyticsData, 5000);
+    });
+
+    // Update when user logs in/out
+    if (typeof updateGreeting === 'function') {
+      const originalUpdateGreeting = updateGreeting;
+      updateGreeting = function() {
+        originalUpdateGreeting();
+        updateAnalyticsData();
+      };
+    }
+  </script>
+
+</body>
+</html>

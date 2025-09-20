@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Transaction Management - Track income and expenses, categorize transactions automatically, export data, and manage your financial records with smart detection features." />
+  <title>Transaction Management - Finsmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="finsmart.css">
+  <style>
+    /* Sophisticated Premium Design */
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    
+    /* Elegant Header */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+    
+    .logo {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 24px;
+      position: absolute; top: 20px; right: 0;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    /* Premium Buttons */
+    .btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.25);
+    }
+    
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(255,255,255,0.9);
+    }
+    
+    /* Navigation */
+    .nav {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 60px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      z-index: 5;
+    }
+    
+    .nav-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.3s ease, transform 0.3s ease;
+      padding: 8px 4px;
+      position: relative;
+      display: inline-block;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: #ffffff; }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+    
+    /* Cards */
+    .card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+    }
+    
+    .card:hover {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.12);
+    }
+    
+    /* Form */
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+    
+    .input {
+      padding: 16px 20px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 300;
+      transition: all 0.3s ease;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.02);
+    }
+    
+    .input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    
+    /* Select Options Fix */
+    select option {
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 10px;
+    }
+    
+    /* Transaction List */
+    .transaction-list {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    
+    .transaction-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .transaction-list::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+      border-radius: 3px;
+    }
+    
+    .transaction-list::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+    }
+    
+    /* Premium glass transaction rows */
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .transaction::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #00ff88, rgba(0,255,136,0.2));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s ease;
+    }
+    .transaction:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.15); }
+    .transaction:hover::before { transform: scaleY(1); }
+    
+    .transaction-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.01em; }
+    
+    .transaction-meta { font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 400; letter-spacing: 0.02em; }
+    
+    .transaction-amount { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .transaction-amount.income, .income.transaction-amount { background: linear-gradient(90deg, #00ff88, #00cc6a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .transaction-amount.expense, .expense.transaction-amount { background: linear-gradient(90deg, #ff6b6b, #ff4444); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    
+    .income { color: #00ff88; }
+    .expense { color: #ff4444; }
+    
+    .transaction-actions {
+      display: flex;
+      gap: 12px;
+      margin-left: 24px;
+    }
+    
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-small:hover {
+      background: rgba(255,255,255,0.05);
+      color: #ffffff;
+    }
+    
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.3);
+    }
+    
+    /* Light Mode Styles */
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary,
+    .light-mode .btn-primary * {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+
+    .light-mode .card {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .light-mode .input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .light-mode .btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .light-mode .btn-primary {
+      background: #ffffff;
+      color: #667eea;
+    }
+    
+    .light-mode select option {
+      background: #ffffff;
+      color: #1a202c;
+    }
+    
+    /* Responsive */
+    /* Light Mode Styles */
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary,
+    .light-mode .btn-primary * {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+
+    .light-mode {
+      color: #000000 !important;
+    }
+    
+    .light-mode .card {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border: 1px solid rgba(0, 0, 0, 0.1) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input::placeholder {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
+    
+    .light-mode .btn {
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+    
+    .light-mode .nav-link {
+      color: rgba(0, 0, 0, 0.7) !important;
+    }
+    
+    .light-mode .nav-link:hover,
+    .light-mode .nav-link.active {
+    
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+      color: #000000 !important;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 24px; }
+      .form { grid-template-columns: 1fr; gap: 16px; }
+      .nav { flex-wrap: wrap; gap: 24px; }
+      .filters { justify-content: center; }
+      .transaction { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .transaction-actions { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <img src="Finsmart.png" alt="Finsmart - Smart Financial Management Platform Logo" class="logo" style="position: absolute; top: 20px; left: 0; max-height: 70px; width: auto;" />
+      <p class="tagline" style="position: absolute; top: 100px; left: 0; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; letter-spacing: 0.5px; font-size: 16px; margin: 0;">Smart Finance. Effortless Growth</p>
+      <div id="greeting" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 24px; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; color: rgba(255,255,255,0.9);">Welcome</div>
+      
+      <div class="controls">
+        <button onclick="toggleLogin()" class="btn btn-primary">👤 Account</button>
+        <button onclick="toggleDarkMode()" class="btn">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <a href="premium.html" class="nav-link">Overview</a>
+      <a href="transactions.html" class="nav-link active">Transactions</a>
+      <a href="budget.html" class="nav-link">Budget</a>
+      <a href="investments.html" class="nav-link">Portfolio</a>
+      <a href="loans.html" class="nav-link">Loans</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="goals.html" class="nav-link">Goals</a>
+      <a href="advanced.html" class="nav-link">Tools</a>
+      <a href="rewards.html" class="nav-link">Rewards</a>
+    </nav>
+
+    <!-- Add Transaction Form -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">Add New Transaction</h3>
+      
+      <form id="transactionForm" class="form">
+        <input type="text" id="description" placeholder="Description" required class="input" />
+        <input type="number" id="amount" placeholder="Amount" required class="input" />
+        <select id="type" required class="input">
+          <option value="">Type</option>
+          <option value="income">💰 Income</option>
+          <option value="expense">💸 Expense</option>
+        </select>
+        <select id="category" required class="input">
+          <option value="">Category</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Transport">🚗 Transport</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Entertainment">🎬 Entertainment</option>
+          <option value="Health">💊 Health</option>
+          <option value="Bills">💡 Bills</option>
+          <option value="Salary">💼 Salary</option>
+          <option value="Investment">📈 Investment</option>
+          <option value="Other">📋 Other</option>
+        </select>
+        <input type="date" id="date" class="input" />
+        <button type="submit" class="btn btn-primary">Add Transaction</button>
+      </form>
+    </section>
+
+    <!-- Bill Reminders -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🔔 Bill Reminders</h3>
+      
+      <!-- Add Bill Reminder -->
+      <form id="billReminderForm" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 16px; margin-bottom: 24px;">
+        <input type="text" id="billName" placeholder="Bill Name (e.g., Netflix)" required class="input" />
+        <input type="number" id="billAmount" placeholder="Amount" required class="input" />
+        <input type="date" id="billDueDate" placeholder="Due Date" required class="input" />
+        <select id="billFrequency" required class="input">
+          <option value="">Frequency</option>
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add Reminder</button>
+      </form>
+      
+      <!-- Bill Reminders List -->
+      <div id="billRemindersList">
+        <div style="text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.4);">
+          <p style="font-size: 16px; font-weight: 300;">No bill reminders set</p>
+          <p style="font-size: 16px; margin-top: 8px;">Add your first bill reminder above</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advanced Filters & Search -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 24px; color: rgba(255,255,255,0.8);">🔍 Advanced Search & Filters</h3>
+      
+      <!-- Search Bar -->
+      <div style="margin-bottom: 24px;">
+        <input type="text" id="searchInput" placeholder="🔍 Search transactions..." class="input" style="width: 100%;" />
+      </div>
+      
+      <!-- Amount Range Filter -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 16px; margin-bottom: 24px;">
+        <input type="number" id="minAmount" placeholder="Min Amount" class="input" />
+        <input type="number" id="maxAmount" placeholder="Max Amount" class="input" />
+        <input type="date" id="fromDate" class="input" />
+        <input type="date" id="toDate" class="input" />
+        <button onclick="applyAdvancedFilters()" class="btn btn-primary">Apply Filters</button>
+      </div>
+      
+      <!-- Quick Filters -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterTransactions('all')">All</button>
+        <button class="filter-btn" onclick="filterTransactions('income')">💰 Income</button>
+        <button class="filter-btn" onclick="filterTransactions('expense')">💸 Expenses</button>
+        <button class="filter-btn" onclick="filterTransactions('today')">Today</button>
+        <button class="filter-btn" onclick="filterTransactions('week')">This Week</button>
+        <button class="filter-btn" onclick="filterTransactions('month')">This Month</button>
+      </div>
+      
+      <!-- Utilities: Sort + CSV Import -->
+      <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top: 8px;">
+        <label style="display:flex; gap:12px; align-items:center;">
+          <span style="opacity:0.8; font-weight:500; font-size:14px;">Sort by</span>
+          <select id="sortSelect" class="input" style="height:44px; min-width:200px; padding:12px 16px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#ffffff; font-size:14px; font-weight:400; cursor:pointer; transition:all 0.3s ease;">
+            <option value="date_desc" style="background:#1a1a1a; color:#ffffff;">📅 Date (Newest First)</option>
+            <option value="date_asc" style="background:#1a1a1a; color:#ffffff;">📅 Date (Oldest First)</option>
+            <option value="amount_desc" style="background:#1a1a1a; color:#ffffff;">💰 Amount (High to Low)</option>
+            <option value="amount_asc" style="background:#1a1a1a; color:#ffffff;">💰 Amount (Low to High)</option>
+            <option value="description_asc" style="background:#1a1a1a; color:#ffffff;">🔤 Name (A to Z)</option>
+            <option value="description_desc" style="background:#1a1a1a; color:#ffffff;">🔤 Name (Z to A)</option>
+          </select>
+        </label>
+        <input id="csvFileInput" type="file" accept=".csv" style="display:none;" />
+        <button class="btn" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
+      </div>
+      
+      <!-- Bulk actions removed per user request -->
+    </section>
+
+    <!-- Transaction List -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">All Transactions</h3>
+      
+      <div id="transactionsList" class="transaction-list">
+        <div style="text-align: center; padding: 80px 20px; color: rgba(255,255,255,0.4);">
+          <p style="font-size: 16px; font-weight: 300;">No transactions found</p>
+          <p style="font-size: 16px; margin-top: 8px;">Add your first transaction above</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Edit Panel -->
+    <div id="bulkEditPanel" style="display:none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 16px; border-radius: 8px; z-index: 999; min-width: 340px;">
+      <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 8px;">
+        <strong>Bulk Edit (<span id="bulkCount">0</span>)</strong>
+        <button class="btn-small" onclick="closeBulkEditPanel()">✖</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items:center;">
+        <label style="grid-column: span 2;">Field
+          <select id="bulkField" class="input" style="width:100%; height:36px;">
+            <option value="category">Category</option>
+            <option value="type">Type</option>
+            <option value="date">Date</option>
+            <option value="amount">Amount</option>
+            <option value="description">Description</option>
+          </select>
+        </label>
+        <input id="bulkValue" class="input" placeholder="New value" />
+        <select id="bulkTypePicker" class="input" style="display:none;">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input id="bulkDatePicker" type="date" class="input" style="display:none;"/>
+        <button class="btn btn-primary" style="grid-column: span 2;" onclick="applyBulkEdit()">Apply</button>
+        <button id="splitBtn" class="btn" style="grid-column: span 2;" onclick="openSplitModal()" disabled>Split Selected</button>
+       </div>
+     </div>
+ 
+
+  </div>
+
+  <!-- Login Modal (same as premium.html) -->
+  <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="modalContent" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); padding: 60px 50px; width: 90%; max-width: 450px; opacity: 1; transform: translateY(0) scale(1); transition: all 0.4s ease-out; position: relative;">
+      
+      <span onclick="closeLoginModal()" style="position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: rgba(255,255,255,0.6); font-weight: 300;">&times;</span>
+      
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 2rem; font-weight: 300; margin-bottom: 8px; color: #ffffff;">Welcome</h1>
+        <p style="color: rgba(255,255,255,0.6); font-size: 16px; font-weight: 300;">Access your financial dashboard</p>
+      </div>
+      
+      <div style="display: flex; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <button id="loginTab" onclick="showLogin()" style="flex: 1; padding: 16px; border: none; background: transparent; color: #ffffff; cursor: pointer; font-weight: 300; border-bottom: 1px solid #ffffff;">Sign In</button>
+        <button id="registerTab" onclick="showRegister()" style="flex: 1; padding: 16px; border: none; background: transparent; color: rgba(255,255,255,0.5); cursor: pointer; font-weight: 300; border-bottom: 1px solid transparent;">Register</button>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="email" id="loginEmail" placeholder="Email address" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <input type="password" id="loginPassword" placeholder="Password" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 400; font-size: 16px; margin-top: 10px;">Sign In</button>
+      </form>
+      
+      <!-- Register Form -->
+      <form id="registerForm" style="display: none; flex-direction: column; gap: 18px;">
+        <input type="text" id="registerName" placeholder="Full name" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <input type="email" id="registerEmail" placeholder="Email address" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <input type="password" id="registerPassword" placeholder="Password" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required style="padding: 16px 20px; background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #ffffff; font-size: 16px; font-weight: 300;" />
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 400; font-size: 16px; margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="finsmart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Ensure modal functions are available globally
+    window.toggleLogin = function() {
+      const isLoggedIn = localStorage.getItem('fs_logged_in') === 'true';
+      
+      if (isLoggedIn) {
+        logout();
+        return;
+      }
+      
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        if (modal.style.display === 'none' || modal.style.display === '') {
+          modal.style.display = 'flex';
+        } else {
+          modal.style.display = 'none';
+        }
+      }
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    window.showLogin = function() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    };
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    };
+
+    let currentFilter = 'all';
+    let billReminders = JSON.parse(localStorage.getItem('fs_bill_reminders') || '[]');
+    let selectedTransactions = new Set();
+    let rules = JSON.parse(localStorage.getItem('fs_rules') || '[]');
+    let advancedCriteria = { search: '', min: null, max: null, from: null, to: null };
+
+    // CSV Import
+    function importCSVFromFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const text = e.target.result;
+          const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+          if (lines.length < 2) { showNotification('CSV', 'No data rows found', 'error'); return; }
+          const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+          const map = {
+            date: headers.indexOf('date'),
+            description: headers.indexOf('description'),
+            amount: headers.indexOf('amount'),
+            category: headers.indexOf('category'),
+            type: headers.indexOf('type')
+          };
+          if (map.description === -1 || map.amount === -1) {
+            showNotification('CSV', 'CSV must include at least Description and Amount columns', 'error');
+            return;
+          }
+          const newItems = [];
+          for (let i = 1; i < lines.length; i++) {
+            const raw = lines[i];
+            const cols = raw.match(/\"([^\"]*)\"|[^,]+/g)?.map(s => s.replace(/^\"|\"$/g, '')) || raw.split(',');
+            const desc = (cols[map.description] || '').trim();
+            const amt = parseFloat((cols[map.amount] || '0').toString().replace(/[^0-9.\-]/g,''));
+            if (!desc || isNaN(amt)) continue;
+            const t = {
+              id: Date.now().toString() + Math.random().toString(36).slice(2),
+              description: desc,
+              amount: Math.abs(amt),
+              type: (map.type !== -1 ? (cols[map.type]||'').toLowerCase() : (amt >= 0 ? 'income':'expense')) === 'income' ? 'income' : 'expense',
+              category: (map.category !== -1 ? (cols[map.category]||'').trim() : '') || 'Other',
+              date: (map.date !== -1 ? (cols[map.date]||'').trim() : new Date().toISOString().split('T')[0]) || new Date().toISOString().split('T')[0],
+              timestamp: new Date().toISOString()
+            };
+            applyRules(t);
+            if (!t.category || t.category === 'Other') { t.category = categorizeTransaction(t.description); }
+            newItems.push(t);
+          }
+          // Merge new items to the top
+          transactions = newItems.concat(transactions);
+          save();
+          renderFilteredTransactions();
+          updateDashboard();
+          showNotification('CSV Imported', `Imported ${newItems.length} transactions`, 'success');
+        } catch(err) {
+          console.error(err);
+          showNotification('CSV Error', 'Failed to import CSV', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Sorting
+    function sortTransactions(arr) {
+      const sel = document.getElementById('sortSelect');
+      const mode = sel ? sel.value : 'date_desc';
+      const copy = [...arr];
+      switch(mode) {
+        case 'date_asc':
+          return copy.sort((a,b) => new Date(a.date) - new Date(b.date));
+        case 'date_desc':
+          return copy.sort((a,b) => new Date(b.date) - new Date(a.date));
+        case 'amount_asc':
+          return copy.sort((a,b) => a.amount - b.amount);
+        case 'amount_desc':
+          return copy.sort((a,b) => b.amount - a.amount);
+        case 'description_desc':
+          return copy.sort((a,b) => (b.description||'').localeCompare(a.description||''));
+        case 'description_asc':
+        default:
+          return copy.sort((a,b) => (a.description||'').localeCompare(b.description||''));
+      }
+    }
+
+    // Rules application
+    function applyRules(tx) {
+      if (!Array.isArray(rules) || rules.length === 0) return;
+      const text = `${tx.description||''} ${tx.category||''}`.toLowerCase();
+      for (const r of rules) {
+        const kw = (r.keyword||'').toLowerCase();
+        if (!kw) continue;
+        if (text.includes(kw)) {
+          if (r.category) tx.category = r.category;
+          if (r.type) tx.type = r.type;
+        }
+      }
+    }
+
+    function applyRulesToAll() {
+      if (!Array.isArray(transactions) || transactions.length === 0) { showNotification('Rules', 'No transactions to apply', 'info'); return; }
+      transactions.forEach(t => applyRules(t));
+      save();
+      renderFilteredTransactions();
+      updateDashboard();
+      showNotification('Rules Applied', 'Rules applied to all transactions', 'success');
+    }
+
+    function addRule() {
+      const kwEl = document.getElementById('ruleKeyword');
+      const catEl = document.getElementById('ruleCategory');
+      const typeEl = document.getElementById('ruleType');
+      const keyword = (kwEl?.value || '').trim();
+      const category = (catEl?.value || '').trim();
+      const type = typeEl?.value || 'expense';
+      if (!keyword) { showNotification('Rules', 'Please enter a keyword', 'error'); return; }
+      rules.push({ id: uid(), keyword, category, type });
+      localStorage.setItem('fs_rules', JSON.stringify(rules));
+      kwEl.value = ''; if (catEl) catEl.value = '';
+      renderRulesList();
+      showNotification('Rules', 'Rule added', 'success');
+    }
+
+    function deleteRule(id) {
+      rules = rules.filter(r => r.id !== id);
+      localStorage.setItem('fs_rules', JSON.stringify(rules));
+      renderRulesList();
+    }
+
+    function renderRulesList() {
+      const list = document.getElementById('rulesList');
+      if (!list) return;
+      if (!rules || rules.length === 0) {
+        list.innerHTML = '<p style="opacity:0.6;">No rules yet. Add a keyword above.</p>';
+        return;
+      }
+      list.innerHTML = rules.map(r => `
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border:1px solid rgba(255,255,255,0.15); border-radius:8px; margin-bottom:8px;">
+          <div style="opacity:0.85;">
+            <strong>"${r.keyword}"</strong> → ${r.category || 'Unchanged'} (${r.type})
+          </div>
+          <button class="btn-small" onclick="deleteRule('${r.id}')">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    // Quick filters
+    function filterTransactions(mode) {
+      currentFilter = mode;
+      updateActiveFilterButtons(mode);
+      renderFilteredTransactions();
+    }
+
+    function updateActiveFilterButtons(mode) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const map = {
+        all: 'All', income: 'Income', expense: 'Expenses', today: 'Today', week: 'This Week', month: 'This Month'
+      };
+      const label = map[mode];
+      const match = buttons.find(b => (b.textContent || '').includes(label));
+      if (match) match.classList.add('active');
+    }
+
+    function applyAdvancedFilters() {
+      const q = document.getElementById('searchInput')?.value || '';
+      const min = parseFloat(document.getElementById('minAmount')?.value || '');
+      const max = parseFloat(document.getElementById('maxAmount')?.value || '');
+      const from = document.getElementById('fromDate')?.value || '';
+      const to = document.getElementById('toDate')?.value || '';
+      advancedCriteria = {
+        search: q.trim().toLowerCase(),
+        min: isNaN(min) ? null : min,
+        max: isNaN(max) ? null : max,
+        from: from || null,
+        to: to || null
+      };
+      renderFilteredTransactions();
+    }
+
+    function getFilteredTransactions() {
+      let list = Array.isArray(transactions) ? [...transactions] : [];
+      // Quick filter by type/time
+      const todayStr = new Date().toISOString().split('T')[0];
+      const now = new Date();
+      const startOfWeek = new Date(now); startOfWeek.setDate(now.getDate() - now.getDay());
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+      if (currentFilter === 'income') list = list.filter(t => t.type === 'income');
+      else if (currentFilter === 'expense') list = list.filter(t => t.type === 'expense');
+      else if (currentFilter === 'today') list = list.filter(t => t.date === todayStr);
+      else if (currentFilter === 'week') list = list.filter(t => new Date(t.date) >= startOfWeek);
+      else if (currentFilter === 'month') list = list.filter(t => new Date(t.date) >= startOfMonth);
+
+      // Advanced criteria
+      if (advancedCriteria.search) {
+        const q = advancedCriteria.search;
+        list = list.filter(t => `${t.description || ''} ${t.category || ''}`.toLowerCase().includes(q));
+      }
+      if (advancedCriteria.min != null) list = list.filter(t => t.amount >= advancedCriteria.min);
+      if (advancedCriteria.max != null) list = list.filter(t => t.amount <= advancedCriteria.max);
+      if (advancedCriteria.from) list = list.filter(t => new Date(t.date) >= new Date(advancedCriteria.from));
+      if (advancedCriteria.to) list = list.filter(t => new Date(t.date) <= new Date(advancedCriteria.to));
+      return list;
+    }
+
+    function renderFilteredTransactions() {
+      const listEl = document.getElementById('transactionsList');
+      if (!listEl) return;
+      const filtered = sortTransactions(getFilteredTransactions());
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align: center; padding: 80px 20px; color: rgba(255,255,255,0.6);">
+            <p style="font-size: 18px; font-weight: 400;">No matching transactions</p>
+            <p style="font-size: 14px; margin-top: 4px; color: rgba(255,255,255,0.5);">Add your first transaction, import a CSV, or clear filters.</p>
+            <div style="margin-top: 16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button id=\"ctaAddTxn\" class=\"btn btn-primary\" style=\"padding:8px 14px;\">＋ Add Transaction</button>
+              <button id=\"ctaImportCsv\" class=\"btn\" style=\"padding:8px 14px; border:1px solid rgba(255,255,255,0.2);\">⇪ Import CSV</button>
+              <button id=\"ctaClearFilters\" class=\"btn\" style=\"padding:8px 14px; border:1px solid rgba(255,255,255,0.2);\">⟳ Clear Filters</button>
+            </div>
+          </div>
+        `;
+        setTimeout(()=>{
+          document.getElementById('ctaAddTxn')?.addEventListener('click', ()=>{
+            document.getElementById('transactionForm')?.scrollIntoView({behavior:'smooth'});
+            document.querySelector('#transactionForm input, #transactionForm select')?.focus();
+          });
+          document.getElementById('ctaImportCsv')?.addEventListener('click', ()=>{
+            document.getElementById('csvFileInput')?.click();
+          });
+          document.getElementById('ctaClearFilters')?.addEventListener('click', ()=>{
+            currentFilter = 'all';
+            const ids = ['searchInput','minAmount','maxAmount','fromDate','toDate'];
+            ids.forEach(id=>{ const el=document.getElementById(id); if (el) el.value=''; });
+            advancedCriteria = { search:'', min:null, max:null, from:null, to:null };
+            renderFilteredTransactions();
+          });
+        },0);
+        updateBulkPanel();
+        return;
+      }
+      listEl.innerHTML = filtered.map(t => `
+        <div class=\"transaction\" style=\"display:flex; align-items:center; gap:12px;\">
+          <input type=\"checkbox\" ${selectedTransactions.has(t.id) ? 'checked' : ''} data-id=\"${t.id}\" class=\"txn-select\" style=\"width:16px; height:16px;\" />
+          <div class=\"transaction-info\" style=\"flex:1;\">
+            <h4>${t.description}</h4>
+            <div class=\"transaction-meta\">${t.category} • ${t.date}</div>
+          </div>
+          <div class=\"transaction-amount ${t.type}\">
+            ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
+          </div>
+        </div>
+      `).join('');
+      // Keyboard navigation for checkboxes and bulk buttons
+      setTimeout(()=>{
+        const checks = listEl.querySelectorAll('.txn-select');
+        checks.forEach((cb, idx)=>{
+          cb.setAttribute('tabindex','0');
+          cb.addEventListener('keydown', (e)=>{
+            if (e.key==='ArrowDown'){ e.preventDefault(); (checks[Math.min(idx+1, checks.length-1)]||cb).focus(); }
+            if (e.key==='ArrowUp'){ e.preventDefault(); (checks[Math.max(idx-1,0)]||cb).focus(); }
+            if (e.key===' ' || e.key==='Enter'){ e.preventDefault(); cb.click(); }
+          });
+        });
+        const bulkPanel = document.getElementById('bulkEditPanel');
+        const bulkApply = bulkPanel?.querySelector('button.btn.btn-primary');
+        const bulkClose = bulkPanel?.querySelector('button[onclick*=\"closeBulkEditPanel\"]');
+        bulkApply?.setAttribute('tabindex','0');
+        bulkClose?.setAttribute('tabindex','0');
+      },0);
+      updateBulkPanel();
+    }
+
+    function updateBulkPanel() {
+      const panel = document.getElementById('bulkEditPanel');
+      const countEl = document.getElementById('bulkCount');
+      const count = selectedTransactions.size;
+      if (countEl) countEl.textContent = String(count);
+      if (!panel) return;
+      panel.style.display = count > 0 ? 'block' : 'none';
+      const splitBtn = document.getElementById('splitBtn');
+      if (splitBtn) splitBtn.disabled = count !== 1;
+    }
+
+    function closeBulkEditPanel() {
+      const panel = document.getElementById('bulkEditPanel');
+      if (panel) panel.style.display = 'none';
+      selectedTransactions.clear();
+      renderFilteredTransactions();
+    }
+
+    function applyBulkEdit() {
+      const field = document.getElementById('bulkField')?.value || 'category';
+      const value = document.getElementById('bulkValue')?.value || '';
+      const typeVal = document.getElementById('bulkTypePicker')?.value || 'expense';
+      const dateVal = document.getElementById('bulkDatePicker')?.value || '';
+
+      const targets = selectedTransactions.size > 0
+        ? transactions.filter(t => selectedTransactions.has(t.id))
+        : getFilteredTransactions();
+
+      if (targets.length === 0) { showNotification('Bulk Edit', 'No transactions selected', 'error'); return; }
+
+      targets.forEach(t => {
+        if (field === 'type') t.type = typeVal;
+        else if (field === 'date') { if (dateVal) t.date = dateVal; }
+        else if (field === 'amount') { const num = parseFloat(value); if (!isNaN(num)) t.amount = Math.abs(num); }
+        else if (field === 'description') { if (value) t.description = value; }
+        else if (field === 'category') { if (value) t.category = value; }
+      });
+
+      save();
+      renderFilteredTransactions();
+      updateDashboard();
+      showNotification('Bulk Edit', 'Changes applied', 'success');
+    }
+
+    // Toggle auxiliary inputs for bulk field
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'bulkField') {
+        const field = e.target.value;
+        const valEl = document.getElementById('bulkValue');
+        const typeEl = document.getElementById('bulkTypePicker');
+        const dateEl = document.getElementById('bulkDatePicker');
+        if (valEl) valEl.style.display = (field === 'amount' || field === 'description' || field === 'category') ? 'block' : 'none';
+        if (typeEl) typeEl.style.display = (field === 'type') ? 'block' : 'none';
+        if (dateEl) dateEl.style.display = (field === 'date') ? 'block' : 'none';
+      }
+      if (e.target && e.target.classList.contains('txn-select')) {
+        const id = e.target.getAttribute('data-id');
+        if (e.target.checked) selectedTransactions.add(id); else selectedTransactions.delete(id);
+        updateBulkPanel();
+      }
+    });
+
+    // Also allow clicking on transaction row to toggle checkbox
+    document.addEventListener('click', (e) => {
+      const row = e.target.closest?.('.transaction');
+      if (!row) return;
+      const cb = row.querySelector('.txn-select');
+      if (!cb) return;
+      // Avoid double-toggling when clicking directly on checkbox
+      if (e.target === cb) return;
+      cb.checked = !cb.checked;
+      const id = cb.getAttribute('data-id');
+      if (cb.checked) selectedTransactions.add(id); else selectedTransactions.delete(id);
+      updateBulkPanel();
+    });
+
+    // Override global renderTransactions so adds/edits use filtered renderer
+    function renderTransactions() {
+      renderFilteredTransactions();
+    }
+
+    // Init wiring
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sort select
+      const sortSel = document.getElementById('sortSelect');
+      if (sortSel) sortSel.addEventListener('change', renderFilteredTransactions);
+      // CSV input
+      const csvInput = document.getElementById('csvFileInput');
+      if (csvInput) csvInput.addEventListener('change', (e) => importCSVFromFile(e.target.files?.[0]));
+      // Search input
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.addEventListener('input', () => { advancedCriteria.search = searchEl.value.trim().toLowerCase(); renderFilteredTransactions(); });
+      // Render rules
+      renderRulesList();
+      // Initial render
+      renderFilteredTransactions();
+    });
+
+    function updateBulkPanel() {
+      const panel = document.getElementById('bulkEditPanel');
+      const countEl = document.getElementById('bulkCount');
+      const count = selectedTransactions.size;
+      if (countEl) countEl.textContent = String(count);
+      if (!panel) return;
+      panel.style.display = count > 0 ? 'block' : 'none';
+      const splitBtn = document.getElementById('splitBtn');
+      if (splitBtn) splitBtn.disabled = count !== 1;
+    }
+
+    function closeBulkEditPanel() {
+      const panel = document.getElementById('bulkEditPanel');
+      if (panel) panel.style.display = 'none';
+      selectedTransactions.clear();
+      renderFilteredTransactions();
+    }
+
+    function applyBulkEdit() {
+      const field = document.getElementById('bulkField')?.value || 'category';
+      const value = document.getElementById('bulkValue')?.value || '';
+      const typeVal = document.getElementById('bulkTypePicker')?.value || 'expense';
+      const dateVal = document.getElementById('bulkDatePicker')?.value || '';
+
+      const targets = selectedTransactions.size > 0
+        ? transactions.filter(t => selectedTransactions.has(t.id))
+        : getFilteredTransactions();
+
+      if (targets.length === 0) { showNotification('Bulk Edit', 'No transactions selected', 'error'); return; }
+
+      targets.forEach(t => {
+        if (field === 'type') t.type = typeVal;
+        else if (field === 'date') { if (dateVal) t.date = dateVal; }
+        else if (field === 'amount') { const num = parseFloat(value); if (!isNaN(num)) t.amount = Math.abs(num); }
+        else if (field === 'description') { if (value) t.description = value; }
+        else if (field === 'category') { if (value) t.category = value; }
+      });
+
+      save();
+      renderFilteredTransactions();
+      updateDashboard();
+      showNotification('Bulk Edit', 'Changes applied', 'success');
+    }
+
+    // Toggle auxiliary inputs for bulk field
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'bulkField') {
+        const field = e.target.value;
+        const valEl = document.getElementById('bulkValue');
+        const typeEl = document.getElementById('bulkTypePicker');
+        const dateEl = document.getElementById('bulkDatePicker');
+        if (valEl) valEl.style.display = (field === 'amount' || field === 'description' || field === 'category') ? 'block' : 'none';
+        if (typeEl) typeEl.style.display = (field === 'type') ? 'block' : 'none';
+        if (dateEl) dateEl.style.display = (field === 'date') ? 'block' : 'none';
+      }
+      if (e.target && e.target.classList.contains('txn-select')) {
+        const id = e.target.getAttribute('data-id');
+        if (e.target.checked) selectedTransactions.add(id); else selectedTransactions.delete(id);
+        updateBulkPanel();
+      }
+    });
+
+    // Also allow clicking on transaction row to toggle checkbox
+    document.addEventListener('click', (e) => {
+      const row = e.target.closest?.('.transaction');
+      if (!row) return;
+      const cb = row.querySelector('.txn-select');
+      if (!cb) return;
+      // Avoid double-toggling when clicking directly on checkbox
+      if (e.target === cb) return;
+      cb.checked = !cb.checked;
+      const id = cb.getAttribute('data-id');
+      if (cb.checked) selectedTransactions.add(id); else selectedTransactions.delete(id);
+      updateBulkPanel();
+    });
+
+    // Override global renderTransactions so adds/edits use filtered renderer
+    function renderTransactions() {
+      renderFilteredTransactions();
+    }
+
+    // Init wiring
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sort select
+      const sortSel = document.getElementById('sortSelect');
+      if (sortSel) sortSel.addEventListener('change', renderFilteredTransactions);
+      // CSV input
+      const csvInput = document.getElementById('csvFileInput');
+      if (csvInput) csvInput.addEventListener('change', (e) => importCSVFromFile(e.target.files?.[0]));
+      // Search input
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.addEventListener('input', () => { advancedCriteria.search = searchEl.value.trim().toLowerCase(); renderFilteredTransactions(); });
+      // Render rules
+      renderRulesList();
+      // Initial render
+      renderFilteredTransactions();
+    });
+
+    // ===== Split Transaction Logic =====
+    let currentSplitTx = null;
+    let splitMode = 'amount';
+
+    function openSplitModal() {
+      if (selectedTransactions.size !== 1) { showNotification('Split', 'Select exactly 1 transaction to split', 'error'); return; }
+      const id = Array.from(selectedTransactions)[0];
+      const tx = (transactions || []).find(t => t.id === id);
+      if (!tx) { showNotification('Split', 'Transaction not found', 'error'); return; }
+      currentSplitTx = tx;
+      document.getElementById('splitSummary').innerHTML = `${tx.description} • ${tx.category} • ${tx.date} • <strong>${tx.type === 'income' ? '+' : '-'}${fmt(tx.amount)}</strong>`;
+      document.getElementById('splitModeAmount').checked = true;
+      document.getElementById('splitModePercent').checked = false;
+      splitMode = 'amount';
+      const modal = document.getElementById('splitModal');
+      if (modal) { modal.style.display = 'flex'; }
+      buildInitialSplitRows();
+      recalcSplitTotals();
+    }
+
+    function closeSplitModal() {
+      const modal = document.getElementById('splitModal');
+      if (modal) modal.style.display = 'none';
+      currentSplitTx = null;
+      const rows = document.getElementById('splitRows');
+      if (rows) rows.innerHTML = '';
+    }
+
+    function buildInitialSplitRows() {
+      const rows = document.getElementById('splitRows');
+      if (!rows || !currentSplitTx) return;
+      rows.innerHTML = '';
+      // Prefill 2 rows 50/50 by amount
+      const a = Math.round((currentSplitTx.amount / 2) * 100) / 100;
+      const b = Math.round((currentSplitTx.amount - a) * 100) / 100;
+      appendSplitRow(currentSplitTx.description + ' - 1', currentSplitTx.category || '', a.toString());
+      appendSplitRow(currentSplitTx.description + ' - 2', currentSplitTx.category || '', b.toString());
+      // wire mode toggles
+      document.getElementById('splitModeAmount')?.addEventListener('change', () => { splitMode = 'amount'; recalcSplitTotals(); });
+      document.getElementById('splitModePercent')?.addEventListener('change', () => { splitMode = 'percent'; // convert values to percent suggestion
+        suggestPercentValues(); recalcSplitTotals(); });
+    }
+
+    function appendSplitRow(desc = '', category = '', val = '') {
+      const rows = document.getElementById('splitRows');
+      if (!rows) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'split-row';
+      wrap.innerHTML = `
+        <input class="input split-desc" placeholder="Description" value="${desc.replace(/"/g, '&quot;')}" />
+        <input class="input split-cat" placeholder="Category" value="${category.replace(/"/g, '&quot;')}" />
+        <input class="input split-val" type="number" step="0.01" placeholder="${splitMode === 'percent' ? '% Value' : 'Amount'}" value="${val}" />
+        <button class="btn-small" type="button">Remove</button>
+      `;
+      rows.appendChild(wrap);
+      const removeBtn = wrap.querySelector('button');
+      removeBtn.addEventListener('click', () => { wrap.remove(); recalcSplitTotals(); });
+      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcSplitTotals));
+    }
+
+    function addSplitRow() { appendSplitRow(currentSplitTx ? (currentSplitTx.description + ' - ' + (document.querySelectorAll('#splitRows .split-row').length + 1)) : '', currentSplitTx?.category || '', ''); recalcSplitTotals(); }
+
+    function suggestPercentValues() {
+      if (!currentSplitTx) return;
+      const rows = Array.from(document.querySelectorAll('#splitRows .split-row'));
+      if (rows.length === 0) return;
+      const equal = Math.round((100 / rows.length) * 100) / 100;
+      rows.forEach((r, idx) => {
+        const input = r.querySelector('.split-val');
+        if (input) input.value = idx === rows.length - 1 ? (100 - equal * (rows.length - 1)).toFixed(2) : equal.toFixed(2);
+      });
+    }
+
+    function recalcSplitTotals() {
+      const totals = document.getElementById('splitTotals');
+      const rows = Array.from(document.querySelectorAll('#splitRows .split-row'));
+      const vals = rows.map(r => parseFloat(r.querySelector('.split-val')?.value || '0')).filter(v => !isNaN(v));
+      if (!totals) return;
+      if (splitMode === 'amount') {
+        const sum = vals.reduce((a,b) => a + b, 0);
+        const rem = (currentSplitTx ? currentSplitTx.amount : 0) - sum;
+        totals.innerHTML = `Sum: ${fmt(Math.abs(sum))} • Remaining: ${fmt(Math.abs(rem))}`;
+      } else {
+        const sum = vals.reduce((a,b) => a + b, 0);
+        const rem = 100 - sum;
+        totals.innerHTML = `Sum: ${sum.toFixed(2)}% • Remaining: ${rem.toFixed(2)}%`;
+      }
+    }
+
+    function applySplit() {
+      if (!currentSplitTx) return;
+      const rows = Array.from(document.querySelectorAll('#splitRows .split-row'));
+      if (rows.length < 2) { showNotification('Split', 'Add at least two split rows', 'error'); return; }
+      const parts = rows.map(r => ({
+        description: (r.querySelector('.split-desc')?.value || currentSplitTx.description).trim(),
+        category: (r.querySelector('.split-cat')?.value || currentSplitTx.category || 'Other').trim(),
+        value: parseFloat(r.querySelector('.split-val')?.value || '0')
+      }));
+      if (parts.some(p => !p.value || p.value <= 0)) { showNotification('Split', 'Each split must have a positive value', 'error'); return; }
+      if (splitMode === 'amount') {
+        let sum = parts.reduce((a,b) => a + (isNaN(b.value) ? 0 : b.value), 0);
+        const target = currentSplitTx.amount;
+        // Adjust last to match target
+        const others = parts.slice(0, -1).reduce((a,b) => a + b.value, 0);
+        parts[parts.length - 1].value = Math.max(0, Math.round((target - others) * 100) / 100);
+        sum = parts.reduce((a,b) => a + b.value, 0);
+        if (Math.abs(sum - target) > 0.02) { showNotification('Split', 'Sum of amounts must equal original amount', 'error'); return; }
+      } else {
+        let sumPct = parts.reduce((a,b) => a + (isNaN(b.value) ? 0 : b.value), 0);
+        // Adjust last to 100%
+        const othersPct = parts.slice(0, -1).reduce((a,b) => a + b.value, 0);
+        parts[parts.length - 1].value = Math.max(0, Math.round((100 - othersPct) * 100) / 100);
+        sumPct = parts.reduce((a,b) => a + b.value, 0);
+        if (Math.abs(sumPct - 100) > 0.05) { showNotification('Split', 'Percentages must total 100%', 'error'); return; }
+      }
+
+      // Build new transactions
+      const targetAmount = currentSplitTx.amount;
+      const newTxs = parts.map((p, idx) => {
+        const amt = splitMode === 'amount' ? p.value : Math.round((targetAmount * (p.value/100)) * 100) / 100;
+        return {
+          id: uid(),
+          description: p.description || (currentSplitTx.description + ` - Part ${idx+1}`),
+          category: p.category || currentSplitTx.category || 'Other',
+          amount: Math.abs(amt),
+          type: currentSplitTx.type,
+          date: currentSplitTx.date,
+          timestamp: new Date().toISOString()
+        };
+      });
+      // Fix rounding by adjusting last amount
+      const adjSum = newTxs.slice(0, -1).reduce((a,b) => a + b.amount, 0);
+      newTxs[newTxs.length - 1].amount = Math.round((targetAmount - adjSum) * 100) / 100;
+      if (newTxs[newTxs.length - 1].amount < 0) { showNotification('Split', 'Invalid split values', 'error'); return; }
+
+      const idx = (transactions || []).findIndex(t => t.id === currentSplitTx.id);
+      if (idx !== -1) {
+        transactions.splice(idx, 1, ...newTxs);
+      } else {
+        transactions = newTxs.concat(transactions);
+      }
+      selectedTransactions.clear();
+      save();
+      renderFilteredTransactions();
+      updateDashboard();
+      closeSplitModal();
+    }
+
+    // Inject Split Modal markup and wire events on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!document.getElementById('splitModal')) {
+        document.body.insertAdjacentHTML('beforeend', `
+<div id="splitModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 3000;">
+  <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 20px; width: 95%; max-width: 800px; border-radius: 12px;">
+    <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; font-size: 18px; font-weight: 500;">Split Transaction</h3>
+      <button id="splitCloseX" class="btn-small" type="button">✖</button>
+    </div>
+    <div id="splitSummary" style="opacity:0.8; margin-bottom:12px;"></div>
+    <div style="display:flex; gap:16px; align-items:center; margin-bottom:12px;">
+      <label><input type="radio" name="splitMode" id="splitModeAmount" checked /> By Amount</label>
+      <label><input type="radio" name="splitMode" id="splitModePercent" /> By Percentage</label>
+      <button id="splitAddRow" type="button" class="btn-small" style="margin-left:auto;">+ Add Row</button>
+    </div>
+    <div id="splitRows" style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:8px; margin-bottom:12px;"></div>
+    <div id="splitTotals" style="opacity:0.8; margin-bottom:12px;">Sum: 0 • Remaining: 0</div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button id="splitCancel" type="button" class="btn">Cancel</button>
+      <button id="splitApply" type="button" class="btn btn-primary">Apply Split</button>
+    </div>
+  </div>
+</div>
+        `);
+        const addBtn = document.getElementById('splitAddRow');
+        if (addBtn) addBtn.addEventListener('click', addSplitRow);
+        const cancelBtn = document.getElementById('splitCancel');
+        if (cancelBtn) cancelBtn.addEventListener('click', closeSplitModal);
+        const closeX = document.getElementById('splitCloseX');
+        if (closeX) closeX.addEventListener('click', closeSplitModal);
+        const applyBtn = document.getElementById('splitApply');
+        if (applyBtn) applyBtn.addEventListener('click', applySplit);
+        const overlay = document.getElementById('splitModal');
+        if (overlay) overlay.addEventListener('click', (e) => { if (e.target && e.target.id === 'splitModal') closeSplitModal(); });
+      }
+    });
+
+    closeSplitModal();
+  </script>
+</body>
+</html>
+

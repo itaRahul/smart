@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Advanced Financial Tools - Tax calculator, retirement planner, SIP calculator, compound interest calculator, and other financial planning tools for smart money management." />
+  <title>Advanced Financial Tools & Calculators - Finsmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="finsmart.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+    
+    .logo { font-size: 2rem; font-weight: 300; color: #ffffff; margin-bottom: 8px; }
+    
+    .controls {
+      display: flex;
+      gap: 24px;
+      position: absolute; top: 20px; right: 0;
+      
+      
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    
+    .btn:hover { background: rgba(255,255,255,0.05); }
+    
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 60px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .nav-link {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.3s ease, transform 0.3s ease;
+      padding: 8px 4px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .nav-link:hover, .nav-link.active { color: #ffffff; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    
+    .card:hover { background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%); border-color: rgba(255,255,255,0.14); transform: translateY(-3px); box-shadow: 0 20px 48px rgba(0,0,0,0.45); }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .input {
+      padding: 16px 20px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.03);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 10px 30px rgba(0,0,0,0.3);
+      transform: translateY(-1px);
+    }
+    
+    .input::placeholder { color: rgba(255,255,255,0.4); }
+    
+    select option { background: #1a1a1a; color: #ffffff; }
+    
+    .result-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    }
+    
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    
+    .result-value {
+      font-weight: 600;
+      color: #00ff88;
+    }
+    
+    .tool-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #667eea, rgba(102,126,234,0.2));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s ease;
+    }
+    
+    .tool-card:hover { background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%); transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.14); }
+    .tool-card:hover::before { transform: scaleY(1); }
+    
+    .tool-icon {
+      font-size: 48px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    .tool-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    /* Light Mode Styles */
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary,
+    .light-mode .btn-primary * {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+
+    .light-mode {
+      color: #000000 !important;
+    }
+    
+    .light-mode .card {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border: 1px solid rgba(0, 0, 0, 0.1) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input::placeholder {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
+    
+    .light-mode .btn {
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+    
+    .light-mode .nav-link {
+      color: rgba(0, 0, 0, 0.7) !important;
+    }
+    
+    .light-mode .nav-link:hover,
+    .light-mode .nav-link.active {
+    
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+      color: #000000 !important;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 24px; }
+      .nav { flex-wrap: wrap; gap: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <img src="Finsmart.png" alt="Finsmart - Smart Financial Management Platform Logo" class="logo" style="position: absolute; top: 20px; left: 0; max-height: 70px; width: auto;" />
+      <p class="tagline" style="position: absolute; top: 100px; left: 0; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; letter-spacing: 0.5px; font-size: 16px; margin: 0;">Smart Finance. Effortless Growth</p>
+      <div id="greeting" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 24px; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; color: rgba(255,255,255,0.9);">Welcome</div>
+      
+      <div class="controls">
+        <button onclick="toggleLogin()" class="btn btn-primary">👤 Account</button>
+        <button onclick="toggleDarkMode()" class="btn">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <a href="premium.html" class="nav-link">Overview</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="budget.html" class="nav-link">Budget</a>
+      <a href="investments.html" class="nav-link">Portfolio</a>
+      <a href="loans.html" class="nav-link">Loans</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="goals.html" class="nav-link">Goals</a>
+      <a href="advanced.html" class="nav-link active">Tools</a>
+      <a href="rewards.html" class="nav-link">Rewards</a>
+    </nav>
+
+    <!-- Financial Calculators -->
+    <div class="grid">
+      <!-- EMI Calculator -->
+      <section class="card">
+        <div class="tool-icon">🧮</div>
+        <h3 class="tool-title">EMI Calculator</h3>
+        
+        <input type="number" id="emiPrincipal" placeholder="Loan Amount (₹)" class="input" />
+        <input type="number" id="emiRate" placeholder="Interest Rate (%)" class="input" />
+        <input type="number" id="emiTenure" placeholder="Tenure (Years)" class="input" />
+        <button onclick="calculateEMI()" class="btn btn-primary" style="width: 100%;">Calculate EMI</button>
+        
+        <div id="emiResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Monthly EMI:</span>
+            <span id="monthlyEMI" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Total Amount:</span>
+            <span id="totalAmount" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Total Interest:</span>
+            <span id="totalInterest" class="result-value">₹0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIP Calculator -->
+      <section class="card">
+        <div class="tool-icon">📈</div>
+        <h3 class="tool-title">SIP Calculator</h3>
+        
+        <input type="number" id="sipAmount" placeholder="Monthly Investment (₹)" class="input" />
+        <input type="number" id="sipRate" placeholder="Expected Return (%)" class="input" />
+        <input type="number" id="sipYears" placeholder="Investment Period (Years)" class="input" />
+        <button onclick="calculateSIP()" class="btn btn-primary" style="width: 100%;">Calculate SIP</button>
+        
+        <div id="sipResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Total Invested:</span>
+            <span id="sipInvested" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Future Value:</span>
+            <span id="sipFutureValue" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Total Returns:</span>
+            <span id="sipReturns" class="result-value">₹0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tax Calculator -->
+      <section class="card">
+        <div class="tool-icon">💰</div>
+        <h3 class="tool-title">Tax Calculator</h3>
+        
+        <input type="number" id="taxIncome" placeholder="Annual Income (₹)" class="input" />
+        <select id="taxRegime" class="input">
+          <option value="old">Old Tax Regime</option>
+          <option value="new">New Tax Regime</option>
+        </select>
+        <button onclick="calculateTax()" class="btn btn-primary" style="width: 100%;">Calculate Tax</button>
+        
+        <div id="taxResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Annual Tax:</span>
+            <span id="annualTax" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Monthly Tax:</span>
+            <span id="monthlyTax" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Take Home:</span>
+            <span id="takeHome" class="result-value">₹0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Retirement Calculator -->
+      <section class="card">
+        <div class="tool-icon">👴</div>
+        <h3 class="tool-title">Retirement Calculator</h3>
+        
+        <input type="number" id="currentAge" placeholder="Current Age" class="input" />
+        <input type="number" id="retirementAge" placeholder="Retirement Age" class="input" />
+        <input type="number" id="monthlySavings" placeholder="Monthly Savings (₹)" class="input" />
+        <input type="number" id="expectedReturn" placeholder="Expected Return (%)" class="input" />
+        <button onclick="calculateRetirement()" class="btn btn-primary" style="width: 100%;">Calculate</button>
+        
+        <div id="retirementResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Retirement Corpus:</span>
+            <span id="retirementCorpus" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Monthly Pension:</span>
+            <span id="monthlyPension" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Years to Retirement:</span>
+            <span id="yearsLeft" class="result-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compound Interest Calculator -->
+      <section class="card">
+        <div class="tool-icon">📊</div>
+        <h3 class="tool-title">Compound Interest</h3>
+        
+        <input type="number" id="ciPrincipal" placeholder="Principal Amount (₹)" class="input" />
+        <input type="number" id="ciRate" placeholder="Interest Rate (%)" class="input" />
+        <input type="number" id="ciTime" placeholder="Time Period (Years)" class="input" />
+        <select id="ciFrequency" class="input">
+          <option value="1">Annually</option>
+          <option value="2">Half-Yearly</option>
+          <option value="4">Quarterly</option>
+          <option value="12">Monthly</option>
+        </select>
+        <button onclick="calculateCI()" class="btn btn-primary" style="width: 100%;">Calculate</button>
+        
+        <div id="ciResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Final Amount:</span>
+            <span id="ciFinalAmount" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Compound Interest:</span>
+            <span id="ciInterest" class="result-value">₹0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inflation Calculator -->
+      <section class="card">
+        <div class="tool-icon">📉</div>
+        <h3 class="tool-title">Inflation Impact</h3>
+        
+        <input type="number" id="currentValue" placeholder="Current Value (₹)" class="input" />
+        <input type="number" id="inflationRate" placeholder="Inflation Rate (%)" class="input" />
+        <input type="number" id="inflationYears" placeholder="Years" class="input" />
+        <button onclick="calculateInflation()" class="btn btn-primary" style="width: 100%;">Calculate</button>
+        
+        <div id="inflationResult" class="result-box" style="display: none;">
+          <div class="result-item">
+            <span>Future Value:</span>
+            <span id="futureValue" class="result-value">₹0</span>
+          </div>
+          <div class="result-item">
+            <span>Purchasing Power:</span>
+            <span id="purchasingPower" class="result-value">₹0</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Quick Tools -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">⚡ Quick Tools</h3>
+      
+      <div class="tool-grid">
+        <div class="tool-card" onclick="exportAllData()">
+          <div class="tool-icon">📊</div>
+          <div class="tool-title">Export Data</div>
+          <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 16px;">Download all your financial data</p>
+        </div>
+        
+        <div class="tool-card" onclick="clearAllData()">
+          <div class="tool-icon">🗑️</div>
+          <div class="tool-title">Clear Data</div>
+          <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 16px;">Reset all data (with confirmation)</p>
+        </div>
+        
+        <div class="tool-card" onclick="generateReport()">
+          <div class="tool-icon">📄</div>
+          <div class="tool-title">Generate Report</div>
+          <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 16px;">Create financial summary report</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="finsmart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Ensure modal functions are available globally
+    window.toggleLogin = function() {
+      const isLoggedIn = localStorage.getItem('fs_logged_in') === 'true';
+      
+      if (isLoggedIn) {
+        logout();
+        return;
+      }
+      
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        if (modal.style.display === 'none' || modal.style.display === '') {
+          modal.style.display = 'flex';
+        } else {
+          modal.style.display = 'none';
+        }
+      }
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    window.showLogin = function() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    };
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    };
+
+    // EMI Calculator
+    function calculateEMI() {
+      const principal = parseFloat(document.getElementById('emiPrincipal').value);
+      const rate = parseFloat(document.getElementById('emiRate').value);
+      const tenure = parseFloat(document.getElementById('emiTenure').value);
+      
+      if (!principal || !rate || !tenure) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const monthlyRate = rate / 100 / 12;
+      const months = tenure * 12;
+      const emi = principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+      const totalAmount = emi * months;
+      const totalInterest = totalAmount - principal;
+      
+      document.getElementById('monthlyEMI').textContent = `₹${Math.round(emi).toLocaleString()}`;
+      document.getElementById('totalAmount').textContent = `₹${Math.round(totalAmount).toLocaleString()}`;
+      document.getElementById('totalInterest').textContent = `₹${Math.round(totalInterest).toLocaleString()}`;
+      document.getElementById('emiResult').style.display = 'block';
+    }
+
+    // SIP Calculator
+    function calculateSIP() {
+      const monthlyAmount = parseFloat(document.getElementById('sipAmount').value);
+      const rate = parseFloat(document.getElementById('sipRate').value);
+      const years = parseFloat(document.getElementById('sipYears').value);
+      
+      if (!monthlyAmount || !rate || !years) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const months = years * 12;
+      const monthlyRate = rate / 100 / 12;
+      const futureValue = monthlyAmount * (((1 + monthlyRate) ** months - 1) / monthlyRate) * (1 + monthlyRate);
+      const invested = monthlyAmount * months;
+      const returns = futureValue - invested;
+      
+      document.getElementById('sipInvested').textContent = `₹${Math.round(invested).toLocaleString()}`;
+      document.getElementById('sipFutureValue').textContent = `₹${Math.round(futureValue).toLocaleString()}`;
+      document.getElementById('sipReturns').textContent = `₹${Math.round(returns).toLocaleString()}`;
+      document.getElementById('sipResult').style.display = 'block';
+    }
+
+    // Tax Calculator - Rewritten from scratch
+    function calculateTax() {
+      // Get input values
+      const incomeValue = document.getElementById('taxIncome').value;
+      const regime = document.getElementById('taxRegime').value;
+      
+      // Validate input
+      if (!incomeValue || incomeValue <= 0) {
+        alert('Please enter a valid annual income');
+        return;
+      }
+      
+      const income = Number(incomeValue);
+      let totalTax = 0;
+      
+      // Calculate tax based on regime
+      if (regime === 'old') {
+        // Old Tax Regime Slabs
+        if (income <= 250000) {
+          totalTax = 0;
+        } else if (income <= 500000) {
+          totalTax = (income - 250000) * 0.05;
+        } else if (income <= 1000000) {
+          totalTax = 12500 + (income - 500000) * 0.20;
+        } else {
+          totalTax = 12500 + 100000 + (income - 1000000) * 0.30;
+        }
+      } else {
+        // New Tax Regime Slabs
+        if (income <= 300000) {
+          totalTax = 0;
+        } else if (income <= 600000) {
+          totalTax = (income - 300000) * 0.05;
+        } else if (income <= 900000) {
+          totalTax = 15000 + (income - 600000) * 0.10;
+        } else if (income <= 1200000) {
+          totalTax = 15000 + 30000 + (income - 900000) * 0.15;
+        } else if (income <= 1500000) {
+          totalTax = 15000 + 30000 + 45000 + (income - 1200000) * 0.20;
+        } else {
+          totalTax = 15000 + 30000 + 45000 + 60000 + (income - 1500000) * 0.30;
+        }
+      }
+      
+      // Calculate monthly tax and take home
+      const monthlyTax = totalTax / 12;
+      const takeHome = income - totalTax;
+      
+      // Display results
+      document.getElementById('annualTax').textContent = '₹' + Math.round(totalTax).toLocaleString('en-IN');
+      document.getElementById('monthlyTax').textContent = '₹' + Math.round(monthlyTax).toLocaleString('en-IN');
+      document.getElementById('takeHome').textContent = '₹' + Math.round(takeHome).toLocaleString('en-IN');
+      document.getElementById('taxResult').style.display = 'block';
+    }
+
+    // Retirement Calculator
+    function calculateRetirement() {
+      const currentAge = parseFloat(document.getElementById('currentAge').value);
+      const retirementAge = parseFloat(document.getElementById('retirementAge').value);
+      const monthlySavings = parseFloat(document.getElementById('monthlySavings').value);
+      const expectedReturn = parseFloat(document.getElementById('expectedReturn').value);
+      
+      if (!currentAge || !retirementAge || !monthlySavings || !expectedReturn) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const years = retirementAge - currentAge;
+      const months = years * 12;
+      const monthlyRate = expectedReturn / 100 / 12;
+      
+      const corpus = monthlySavings * (((1 + monthlyRate) ** months - 1) / monthlyRate) * (1 + monthlyRate);
+      const monthlyPension = corpus * 0.005; // 6% annual withdrawal rate
+      
+      document.getElementById('retirementCorpus').textContent = `₹${Math.round(corpus).toLocaleString()}`;
+      document.getElementById('monthlyPension').textContent = `₹${Math.round(monthlyPension).toLocaleString()}`;
+      document.getElementById('yearsLeft').textContent = years;
+      document.getElementById('retirementResult').style.display = 'block';
+    }
+
+    // Compound Interest Calculator
+    function calculateCI() {
+      const principal = parseFloat(document.getElementById('ciPrincipal').value);
+      const rate = parseFloat(document.getElementById('ciRate').value);
+      const time = parseFloat(document.getElementById('ciTime').value);
+      const frequency = parseFloat(document.getElementById('ciFrequency').value);
+      
+      if (!principal || !rate || !time) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const amount = principal * Math.pow(1 + (rate / 100) / frequency, frequency * time);
+      const interest = amount - principal;
+      
+      document.getElementById('ciFinalAmount').textContent = `₹${Math.round(amount).toLocaleString()}`;
+      document.getElementById('ciInterest').textContent = `₹${Math.round(interest).toLocaleString()}`;
+      document.getElementById('ciResult').style.display = 'block';
+    }
+
+    // Inflation Calculator
+    function calculateInflation() {
+      const currentValue = parseFloat(document.getElementById('currentValue').value);
+      const inflationRate = parseFloat(document.getElementById('inflationRate').value);
+      const years = parseFloat(document.getElementById('inflationYears').value);
+      
+      if (!currentValue || !inflationRate || !years) {
+        showNotification('Error', 'Please fill all fields', 'error');
+        return;
+      }
+      
+      const futureValue = currentValue * Math.pow(1 + inflationRate / 100, years);
+      const purchasingPower = currentValue / Math.pow(1 + inflationRate / 100, years);
+      
+      document.getElementById('futureValue').textContent = `₹${Math.round(futureValue).toLocaleString()}`;
+      document.getElementById('purchasingPower').textContent = `₹${Math.round(purchasingPower).toLocaleString()}`;
+      document.getElementById('inflationResult').style.display = 'block';
+    }
+
+    // Quick Tools
+    function exportAllData() {
+      const allData = {
+        transactions: JSON.parse(localStorage.getItem('fs_transactions') || '[]'),
+        budgets: JSON.parse(localStorage.getItem('fs_budgets') || '[]'),
+        goals: JSON.parse(localStorage.getItem('fs_goals') || '[]'),
+        loans: JSON.parse(localStorage.getItem('fs_loans') || '[]'),
+        investments: JSON.parse(localStorage.getItem('fs_investments') || '[]'),
+        exportDate: new Date().toISOString()
+      };
+      
+      const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Finsmart_Export_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showNotification('Export Complete', 'All data exported successfully', 'success');
+    }
+
+    function clearAllData() {
+      if (confirm('⚠️ This will delete ALL your data permanently. Are you sure?')) {
+        if (confirm('This action cannot be undone. Continue?')) {
+          localStorage.clear();
+          showNotification('Data Cleared', 'All data has been cleared', 'info');
+          setTimeout(() => location.reload(), 2000);
+        }
+      }
+    }
+
+    function generateReport() {
+      const transactions = JSON.parse(localStorage.getItem('fs_transactions') || '[]');
+      const totalIncome = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const totalExpense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const balance = totalIncome - totalExpense;
+      
+      const report = `
+Finsmart Financial Report
+Generated: ${new Date().toLocaleDateString()}
+
+SUMMARY:
+Total Income: ₹${totalIncome.toLocaleString()}
+Total Expenses: ₹${totalExpense.toLocaleString()}
+Net Balance: ₹${balance.toLocaleString()}
+Total Transactions: ${transactions.length}
+
+TOP CATEGORIES:
+${getTopCategories(transactions)}
+
+RECENT TRANSACTIONS:
+${transactions.slice(0, 10).map(t => 
+  `${t.date} - ${t.description} - ${t.type === 'income' ? '+' : '-'}₹${t.amount}`
+).join('\n')}
+      `;
+      
+      const blob = new Blob([report], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Finsmart_Report_${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showNotification('Report Generated', 'Financial report downloaded', 'success');
+    }
+
+    function getTopCategories(transactions) {
+      const categories = {};
+      transactions.filter(t => t.type === 'expense').forEach(t => {
+        categories[t.category] = (categories[t.category] || 0) + t.amount;
+      });
+      
+      return Object.entries(categories)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([cat, amount]) => `${cat}: ₹${amount.toLocaleString()}`)
+        .join('\n');
+    }
+  </script>
+  <!-- Login Modal -->
+  <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="modalContent" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); padding: 60px 50px; width: 90%; max-width: 450px; opacity: 1; transform: translateY(0) scale(1); transition: all 0.4s ease-out; position: relative;">
+      <span onclick="closeLoginModal()" style="position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: rgba(255,255,255,0.6); font-weight: 300;">&times;</span>
+      <div style="display: flex; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <button id="loginTab" onclick="showLogin()" style="flex: 1; padding: 16px; background: none; border: none; color: #ffffff; cursor: pointer; border-bottom: 2px solid #ffffff; font-size: 16px; font-weight: 500;">Sign In</button>
+        <button id="registerTab" onclick="showRegister()" style="flex: 1; padding: 16px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500;">Sign Up</button>
+      </div>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="email" id="loginEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="loginPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Sign In</button>
+      </form>
+      <form id="registerForm" style="display: none; flex-direction: column; gap: 20px;">
+        <input type="text" id="registerName" placeholder="Full Name" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="email" id="registerEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="registerPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Financial Goals & Savings Planner - Set savings goals, track progress, plan for major purchases, and achieve financial milestones with smart recommendations." />
+  <title>Financial Goals & Savings Planner - Finsmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="finsmart.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 60px 40px; }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      position: relative;
+    }
+    
+    .logo { font-size: 2rem; font-weight: 300; color: #ffffff; margin-bottom: 8px; }
+    
+    .controls {
+      display: flex;
+      gap: 24px;
+      position: absolute; top: 20px; right: 0;
+      
+      
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    
+    .btn:hover { background: rgba(255,255,255,0.05); }
+    
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 60px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .nav-link { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 0.01em; transition: color 0.3s ease, transform 0.3s ease; padding: 8px 4px; position: relative; display: inline-block; }
+    .nav-link::after { content: ""; position: absolute; left: 0; bottom: -10px; height: 2px; width: 100%; background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+    .nav-link:hover, .nav-link.active { color: #ffffff; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    
+    .card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px;
+      margin-bottom: 32px;
+      transition: all 0.4s ease;
+    }
+    
+    .card:hover { background: rgba(255,255,255,0.03); }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    
+    .form .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+      width: auto;
+    }
+    
+    .input {
+      padding: 16px 20px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.02);
+    }
+    
+    .input::placeholder { color: rgba(255,255,255,0.4); }
+    
+    select option { background: #1a1a1a; color: #ffffff; }
+    
+    .goal-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .goal-item:hover { background: rgba(255,255,255,0.05); }
+    
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .goal-name { font-size: 18px; font-weight: 600; }
+    .goal-target { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00cc6a);
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+    
+    .progress-fill.completed {
+      background: linear-gradient(90deg, #ffd700, #ffed4e);
+    }
+    
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .summary-card {
+      text-align: center;
+      padding: 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+    
+    .summary-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .summary-label {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+    }
+    
+    .positive { color: #00ff88; }
+    .warning { color: #ffa500; }
+    .neutral { color: rgba(255,255,255,0.7); }
+    
+    .milestone-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .milestone-icon {
+      font-size: 24px;
+      width: 40px;
+      text-align: center;
+    }
+    
+    .milestone-completed {
+      border-color: rgba(0, 255, 136, 0.3);
+      background: rgba(0, 255, 136, 0.05);
+    }
+    
+    .goal-template {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .goal-template:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+    
+    /* Light Mode Styles */
+    .light-mode * {
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary,
+    .light-mode .btn-primary * {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+
+    .light-mode {
+      color: #000000 !important;
+    }
+    
+    .light-mode .card {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border: 1px solid rgba(0, 0, 0, 0.1) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .input::placeholder {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
+    
+    .light-mode .btn {
+      border: 1px solid rgba(0, 0, 0, 0.2) !important;
+      color: #000000 !important;
+    }
+    
+    .light-mode .btn-primary {
+      background: #000000 !important;
+      color: #FBFBFB !important;
+      border-color: #000000 !important;
+    }
+    
+    .light-mode .nav-link {
+      color: rgba(0, 0, 0, 0.7) !important;
+    }
+    
+    .light-mode .nav-link:hover,
+    .light-mode .nav-link.active {
+      color: #000000 !important;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 40px 24px; }
+      .form { grid-template-columns: 1fr; gap: 16px; }
+      .nav { flex-wrap: wrap; gap: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .summary-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <img src="Finsmart.png" alt="Finsmart - Smart Financial Management Platform Logo" class="logo" style="position: absolute; top: 20px; left: 0; max-height: 70px; width: auto;" />
+      <p class="tagline" style="position: absolute; top: 100px; left: 0; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 300; letter-spacing: 0.5px; font-size: 16px; margin: 0;">Smart Finance. Effortless Growth</p>
+      <div id="greeting" style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 24px; font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; color: rgba(255,255,255,0.9);">Welcome</div>
+      
+      <div class="controls">
+        <button onclick="toggleLogin()" class="btn btn-primary">👤 Account</button>
+        <button onclick="toggleDarkMode()" class="btn">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <a href="premium.html" class="nav-link">Overview</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="budget.html" class="nav-link">Budget</a>
+      <a href="investments.html" class="nav-link">Portfolio</a>
+      <a href="loans.html" class="nav-link">Loans</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="goals.html" class="nav-link active">Goals</a>
+      <a href="advanced.html" class="nav-link">Tools</a>
+      <a href="rewards.html" class="nav-link">Rewards</a>
+    </nav>
+
+    <!-- Goals Summary -->
+    <section class="summary-cards">
+      <div class="summary-card">
+        <div id="totalGoals" class="summary-value neutral">0</div>
+        <div class="summary-label">Total Goals</div>
+      </div>
+      <div class="summary-card">
+        <div id="completedGoals" class="summary-value positive">0</div>
+        <div class="summary-label">Completed</div>
+      </div>
+      <div class="summary-card">
+        <div id="totalTarget" class="summary-value">₹0</div>
+        <div class="summary-label">Total Target</div>
+      </div>
+      <div class="summary-card">
+        <div id="totalSaved" class="summary-value positive">₹0</div>
+        <div class="summary-label">Total Saved</div>
+      </div>
+    </section>
+
+    <!-- Add Goal -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🎯 Add New Goal</h3>
+      
+      <form id="goalForm" class="form">
+        <input type="text" id="goalName" placeholder="Goal Name" required class="input" />
+        <select id="goalCategory" required class="input">
+          <option value="">Category</option>
+          <option value="vacation">🏖️ Vacation</option>
+          <option value="car">🚗 Car</option>
+          <option value="house">🏠 House</option>
+          <option value="education">🎓 Education</option>
+          <option value="emergency">🚨 Emergency Fund</option>
+          <option value="retirement">👴 Retirement</option>
+          <option value="other">📋 Other</option>
+        </select>
+        <input type="number" id="goalTarget" placeholder="Target Amount" required class="input" />
+        <input type="number" id="goalCurrent" placeholder="Current Saved" class="input" />
+        <input type="date" id="goalDeadline" placeholder="Target Date" class="input" />
+        <button type="submit" class="btn btn-primary">Add Goal</button>
+      </form>
+    </section>
+
+    <!-- Goals List -->
+    <div class="grid">
+      <section class="card">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">My Goals</h3>
+        <div id="goalsList">
+          <div style="text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.4);">
+            <p style="font-size: 16px; font-weight: 300;">No goals set</p>
+            <p style="font-size: 16px; margin-top: 8px;">Add your first goal above</p>
+            <button onclick="scrollToGoalForm()" style="margin-top: 16px; padding: 10px 16px; background: rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; border-radius: 6px; cursor: pointer; font-size: 14px;">＋ Add Goal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Milestones -->
+      <section class="card">
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">🏆 Milestones</h3>
+        <div id="milestonesList">
+          <div class="milestone-item">
+            <div class="milestone-icon">🎯</div>
+            <div>
+              <div style="font-weight: 600;">First Goal Created</div>
+              <div style="font-size: 13px; color: rgba(255,255,255,0.6);">Create your first financial goal</div>
+            </div>
+          </div>
+          <div class="milestone-item">
+            <div class="milestone-icon">💰</div>
+            <div>
+              <div style="font-weight: 600;">₹10,000 Saved</div>
+              <div style="font-size: 13px; color: rgba(255,255,255,0.6);">Reach ₹10,000 in total savings</div>
+            </div>
+          </div>
+          <div class="milestone-item">
+            <div class="milestone-icon">🎉</div>
+            <div>
+              <div style="font-weight: 600;">First Goal Completed</div>
+              <div style="font-size: 13px; color: rgba(255,255,255,0.6);">Complete your first financial goal</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Goal Templates -->
+    <section class="card">
+      <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 32px; color: rgba(255,255,255,0.8);">📋 Goal Templates</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+        <div class="goal-template" onclick="applyGoalTemplate('emergency')">
+          <h4>🚨 Emergency Fund</h4>
+          <p style="color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 8px;">6 months of expenses</p>
+        </div>
+        <div class="goal-template" onclick="applyGoalTemplate('vacation')">
+          <h4>🏖️ Dream Vacation</h4>
+          <p style="color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 8px;">₹1,00,000 for vacation</p>
+        </div>
+        <div class="goal-template" onclick="applyGoalTemplate('car')">
+          <h4>🚗 New Car</h4>
+          <p style="color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 8px;">₹5,00,000 for car down payment</p>
+        </div>
+        <div class="goal-template" onclick="applyGoalTemplate('house')">
+          <h4>🏠 Buy Home</h4>
+          <p style="color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 8px;">₹20,00,000 for house</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="finsmart.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Ensure modal functions are available globally
+    window.toggleLogin = function() {
+      const isLoggedIn = localStorage.getItem('fs_logged_in') === 'true';
+      
+      if (isLoggedIn) {
+        logout();
+        return;
+      }
+      
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        if (modal.style.display === 'none' || modal.style.display === '') {
+          modal.style.display = 'flex';
+        } else {
+          modal.style.display = 'none';
+        }
+      }
+    };
+
+    window.closeLoginModal = function() {
+      const modal = document.getElementById('loginModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    window.showLogin = function() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    };
+
+    window.showRegister = function() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    };
+
+    let goals = JSON.parse(localStorage.getItem('fs_goals') || '[]');
+
+    // Goal Functions
+    function addGoal(name, category, target, current, deadline) {
+      const goal = {
+        id: Date.now().toString() + Math.random().toString(36).slice(2),
+        name: name,
+        category: category,
+        target: parseFloat(target),
+        current: parseFloat(current) || 0,
+        deadline: deadline,
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+      
+      goals.unshift(goal);
+      localStorage.setItem('fs_goals', JSON.stringify(goals));
+      renderGoals();
+      updateSummary();
+      updateMilestones();
+      showNotification('Goal Added', `${name} goal created successfully`, 'success');
+    }
+
+    function renderGoals() {
+      const listEl = document.getElementById('goalsList');
+      
+      if (goals.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: rgba(255,255,255,0.4);">
+            <p style="font-size: 16px; font-weight: 300;">No goals set</p>
+            <p style="font-size: 16px; margin-top: 8px;">Add your first goal above</p>
+            <button onclick=\"scrollToGoalForm()\" style=\"margin-top: 16px; padding: 10px 16px; background: rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; border-radius: 6px; cursor: pointer; font-size: 14px;\">＋ Add Goal</button>
+          </div>
+        `;
+        return;
+      }
+      
+      listEl.innerHTML = goals.map((goal, index) => {
+        const progress = (goal.current / goal.target) * 100;
+        const remaining = goal.target - goal.current;
+        const isCompleted = progress >= 100;
+        const daysLeft = goal.deadline ? Math.ceil((new Date(goal.deadline) - new Date()) / (1000 * 60 * 60 * 24)) : null;
+        
+        return `
+          <div class="goal-item">
+            <div class="goal-header">
+              <div>
+                <div class="goal-name">${getCategoryIcon(goal.category)} ${goal.name} ${isCompleted ? '🎉' : ''}</div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.6);">${goal.category.toUpperCase()}${goal.deadline ? ` • ${daysLeft > 0 ? daysLeft + ' days left' : 'Overdue'}` : ''}</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button onclick="editGoal(${index})" style="background: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">✏️ Edit</button>
+                <button onclick="deleteGoal(${index})" style="background: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">🗑️ Delete</button>
+              </div>
+            </div>
+            
+            <div class="goal-target">₹${goal.target.toLocaleString()}</div>
+            
+            <div class="progress-bar">
+              <div class="progress-fill ${isCompleted ? 'completed' : ''}" style="width: ${Math.min(progress, 100)}%"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 16px;">
+              <span>Saved: ₹${goal.current.toLocaleString()}</span>
+              <span>${isCompleted ? 'Goal Achieved!' : `₹${remaining.toLocaleString()} to go`}</span>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <input type="number" placeholder="Add amount" style="flex: 1; padding: 8px 12px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 6px; font-size: 16px;" onkeypress="if(event.key==='Enter') addToGoal(${index}, this.value, this.previousElementSibling)">
+              <button onclick="addToGoal(${index}, this.previousElementSibling.value, this.previousElementSibling)" style="padding: 8px 16px; background: rgba(0,255,136,0.2); border: 1px solid rgba(0,255,136,0.3); color: #00ff88; border-radius: 6px; cursor: pointer; font-size: 12px;">Add</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getCategoryIcon(category) {
+      const icons = {
+        'vacation': '🏖️',
+        'car': '🚗',
+        'house': '🏠',
+        'education': '🎓',
+        'emergency': '🚨',
+        'retirement': '👴',
+        'other': '📋'
+      };
+      return icons[category] || '🎯';
+    }
+
+    function addToGoal(index, amount, inputEl) {
+      const addAmount = parseFloat(amount);
+      if (!addAmount || addAmount <= 0) return;
+      
+      goals[index].current += addAmount;
+      localStorage.setItem('fs_goals', JSON.stringify(goals));
+      renderGoals();
+      updateSummary();
+      updateMilestones();
+      
+      if (inputEl) inputEl.value = '';
+      
+      const goal = goals[index];
+      if (goal.current >= goal.target) {
+        showNotification('Goal Achieved! 🎉', `Congratulations! You've reached your ${goal.name} goal!`, 'success');
+      } else {
+        showNotification('Progress Updated', `Added ₹${addAmount} to ${goal.name}`, 'success');
+      }
+    }
+
+    function editGoal(index) {
+      const goal = goals[index];
+      
+      document.getElementById('goalName').value = goal.name;
+      document.getElementById('goalCategory').value = goal.category;
+      document.getElementById('goalTarget').value = goal.target;
+      document.getElementById('goalCurrent').value = goal.current;
+      document.getElementById('goalDeadline').value = goal.deadline || '';
+      
+      const submitBtn = document.querySelector('#goalForm button[type="submit"]');
+      submitBtn.textContent = 'Update Goal';
+      submitBtn.setAttribute('data-editing-index', index);
+      
+      document.getElementById('goalForm').scrollIntoView({ behavior: 'smooth' });
+      showNotification('Edit Mode', `Editing ${goal.name}`, 'info');
+    }
+
+    function deleteGoal(index) {
+      if (confirm('Delete this goal?')) {
+        goals.splice(index, 1);
+        localStorage.setItem('fs_goals', JSON.stringify(goals));
+        renderGoals();
+        updateSummary();
+        updateMilestones();
+        showNotification('Goal Deleted', 'Goal removed successfully', 'info');
+      }
+    }
+
+    function updateSummary() {
+      const totalGoals = goals.length;
+      const completedGoals = goals.filter(g => g.current >= g.target).length;
+      const totalTarget = goals.reduce((sum, g) => sum + g.target, 0);
+      const totalSaved = goals.reduce((sum, g) => sum + g.current, 0);
+      
+      document.getElementById('totalGoals').textContent = totalGoals;
+      document.getElementById('completedGoals').textContent = completedGoals;
+      document.getElementById('totalTarget').textContent = `₹${totalTarget.toLocaleString()}`;
+      document.getElementById('totalSaved').textContent = `₹${totalSaved.toLocaleString()}`;
+    }
+
+    function updateMilestones() {
+      const totalSaved = goals.reduce((sum, g) => sum + g.current, 0);
+      const completedGoals = goals.filter(g => g.current >= g.target).length;
+      
+      const milestones = document.querySelectorAll('.milestone-item');
+      
+      // First Goal Created
+      if (goals.length > 0) {
+        milestones[0].classList.add('milestone-completed');
+      }
+      
+      // ₹10,000 Saved
+      if (totalSaved >= 10000) {
+        milestones[1].classList.add('milestone-completed');
+      }
+      
+      // First Goal Completed
+      if (completedGoals > 0) {
+        milestones[2].classList.add('milestone-completed');
+      }
+    }
+
+    function applyGoalTemplate(templateType) {
+      const templates = {
+        emergency: { name: 'Emergency Fund', target: 50000, category: 'emergency' },
+        vacation: { name: 'Dream Vacation', target: 100000, category: 'vacation' },
+        car: { name: 'New Car', target: 500000, category: 'car' },
+        house: { name: 'Buy Home', target: 2000000, category: 'house' }
+      };
+      
+      const template = templates[templateType];
+      if (template) {
+        // Directly create the goal instead of just filling the form
+        addGoal(template.name, template.category, template.target, 0, '');
+        showNotification('Goal Created', `${template.name} goal added successfully!`, 'success');
+      }
+    }
+
+    // Form Handler
+    document.getElementById('goalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('goalName').value;
+      const category = document.getElementById('goalCategory').value;
+      const target = document.getElementById('goalTarget').value;
+      const current = document.getElementById('goalCurrent').value;
+      const deadline = document.getElementById('goalDeadline').value;
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const editingIndex = submitBtn.getAttribute('data-editing-index');
+      
+      if (!name || !category || !target) {
+        showNotification('Error', 'Please fill all required fields', 'error');
+        return;
+      }
+      
+      if (editingIndex !== null && editingIndex !== undefined) {
+        // Update existing goal
+        const index = parseInt(editingIndex);
+        goals[index] = {
+          ...goals[index],
+          name: name,
+          category: category,
+          target: parseFloat(target),
+          current: parseFloat(current) || goals[index].current,
+          deadline: deadline
+        };
+        localStorage.setItem('fs_goals', JSON.stringify(goals));
+        
+        submitBtn.textContent = 'Add Goal';
+        submitBtn.removeAttribute('data-editing-index');
+        
+        renderGoals();
+        updateSummary();
+        updateMilestones();
+        showNotification('Goal Updated', `${name} updated successfully`, 'success');
+      } else {
+        // Add new goal
+        addGoal(name, category, target, current, deadline);
+      }
+      
+      this.reset();
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      renderGoals();
+      updateSummary();
+      updateMilestones();
+    });
+  </script>
+  <!-- Login Modal -->
+  <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div id="modalContent" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); padding: 60px 50px; width: 90%; max-width: 450px; opacity: 1; transform: translateY(0) scale(1); transition: all 0.4s ease-out; position: relative;">
+      <span onclick="closeLoginModal()" style="position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: rgba(255,255,255,0.6); font-weight: 300;">&times;</span>
+      <div style="display: flex; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <button id="loginTab" onclick="showLogin()" style="flex: 1; padding: 16px; background: none; border: none; color: #ffffff; cursor: pointer; border-bottom: 2px solid #ffffff; font-size: 16px; font-weight: 500;">Sign In</button>
+        <button id="registerTab" onclick="showRegister()" style="flex: 1; padding: 16px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500;">Sign Up</button>
+      </div>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 20px;">
+        <input type="email" id="loginEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="loginPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Sign In</button>
+      </form>
+      <form id="registerForm" style="display: none; flex-direction: column; gap: 20px;">
+        <input type="text" id="registerName" placeholder="Full Name" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="email" id="registerEmail" placeholder="Email" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="registerPassword" placeholder="Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required style="padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px;">
+        <button type="submit" style="padding: 16px; background: #ffffff; color: #000000; border: none; cursor: pointer; font-weight: 500; font-size: 16px; border-radius: 8px; margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

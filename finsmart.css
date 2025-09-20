@@ -1,0 +1,514 @@
+/* Finsmart - Common Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Dark theme tokens (softer contrast) */
+  --fs-bg: #0b0f14;
+  --fs-text: #e6e9ee;
+  --fs-text-muted: rgba(230,233,238,0.72);
+  --fs-border: rgba(230,233,238,0.08);
+  --fs-accent: #00ff88;
+  --fs-surface: rgba(255,255,255,0.03);
+  --fs-radius: 12px;
+  --fs-tr: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Comfortable backgrounds and color-scheme hints */
+html { color-scheme: dark; }
+body { background: var(--fs-bg); color: var(--fs-text); }
+
+/* Light mode palette tuned to reduce glare */
+.light-mode {
+  --fs-bg: #f5f7fa;            /* off-white with a hint of blue-grey */
+  --fs-text: #111827;          /* gray-900 */
+  --fs-text-muted: rgba(17,24,39,0.72);
+  --fs-border: rgba(17,24,39,0.08);
+  --fs-surface: rgba(17,24,39,0.04);
+}
+html.light-mode { color-scheme: light; }
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga" 1, "kern" 1;
+  color: var(--fs-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+}
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+h4 { font-weight: 600; }
+h5, h6 { font-weight: 600; }
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Form Styles */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-input {
+  padding: 16px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 300;
+  border-radius: 4px;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.3);
+}
+
+.form-input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.form-input:invalid {
+  border-color: rgba(255,68,68,0.5);
+}
+
+.form-input:valid {
+  border-color: rgba(0,255,136,0.5);
+}
+
+.form-button {
+  padding: 16px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 4px;
+  transition: var(--fs-tr);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.form-button:hover {
+  background: rgba(255,255,255,0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 60px 50px;
+  width: 90%;
+  max-width: 450px;
+  border-radius: var(--fs-radius);
+  position: relative;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+}
+
+.modal-close:hover {
+  color: rgba(255,255,255,0.9);
+}
+
+/* Header Styles */
+.header-logo {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  max-height: 70px;
+  width: auto;
+}
+
+.header-tagline {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.header-greeting {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-family: 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Button Controls */
+.controls {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  display: flex;
+  gap: 16px;
+}
+
+/* Tab Styles */
+.tab-container {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.tab-button {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  font-weight: 300;
+  border-bottom: 1px solid transparent;
+  transition: var(--fs-tr);
+}
+
+.tab-button.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-18 {
+  gap: 18px;
+}
+
+.gap-20 {
+  gap: 20px;
+}
+
+/* Light Mode Overrides */
+.light-mode .form-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #000000;
+}
+
+.light-mode .form-input::placeholder {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.light-mode .modal-content {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+/* Global navigation polish */
+.nav-link {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6), rgba(255,255,255,0.0));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.nav-link:hover { color: #ffffff; }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.nav-link:focus-visible { outline: 2px solid rgba(255,255,255,0.5); outline-offset: 4px; border-radius: 6px; }
+
+/* Premium hero header – edge-to-edge aura (no box) */
+.header {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 48px 0 80px 0;
+  margin-bottom: 48px;
+  overflow: visible;
+  box-shadow: none;
+}
+/* Ambient glows extending beyond container */
+.header::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120vw;
+  height: 320px;
+  background:
+    radial-gradient(60% 140% at 20% 20%, rgba(102,126,234,0.45), transparent 60%),
+    radial-gradient(60% 140% at 80% 40%, rgba(0,255,136,0.35), transparent 60%);
+  filter: blur(40px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+/* Animated accent line under the header */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1px;
+  width: 100vw;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.5), rgba(255,255,255,0.0));
+  background-size: 200% 100%;
+  animation: hero-underline 6s linear infinite;
+  opacity: 0.5;
+}
+/* Softer aura/underline in light mode to avoid glare */
+.light-mode .header::before { opacity: 0.35; filter: blur(30px); }
+.light-mode .header::after { opacity: 0.25; }
+@keyframes hero-underline {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Flowing header aura */
+@keyframes auraShift {
+  0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.55; }
+  50% { transform: translateX(-50%) translateY(6px) scale(1.05); opacity: 0.7; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.55; }
+}
+.header::before { animation: auraShift 16s ease-in-out infinite; }
+
+/* Brand elements inside header */
+.header .logo {
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35));
+}
+
+#greeting {
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.85));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Ensure greeting is visible in light mode */
+.light-mode #greeting {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+.tagline {
+  color: var(--fs-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+.controls .btn {
+  border-radius: 999px;
+  padding: 12px 18px;
+  backdrop-filter: blur(8px);
+}
+.controls .btn-primary {
+  box-shadow: 0 10px 28px rgba(255,255,255,0.2);
+}
+.controls .btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Subtle button shimmer on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -120%;
+  width: 120%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.35), rgba(255,255,255,0.0));
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-primary:hover::after { left: 120%; }
+
+@media (max-width: 768px) {
+  .header { padding: 32px 16px 56px 16px; }
+}
+
+/* Generic card polish for pages using .card */
+.card {
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Buttons (if pages reuse .btn) */
+.btn { transition: var(--fs-tr); }
+.btn:focus-visible { outline: 2px solid rgba(255,255,255,0.5); outline-offset: 3px; }
+.btn-primary { box-shadow: 0 10px 28px rgba(0,255,136,0.2); }
+.btn-primary:hover { box-shadow: 0 16px 40px rgba(0,255,136,0.35); }
+
+/* Gentle reveal animations for grids and summary blocks */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.grid > .card,
+.summary-cards > *,
+.portfolio-summary > *,
+.stats-grid > * {
+  animation: revealUp 0.55s ease-out both;
+}
+.grid > .card:nth-child(1), .summary-cards > *:nth-child(1), .portfolio-summary > *:nth-child(1), .stats-grid > *:nth-child(1) { animation-delay: 0.02s; }
+.grid > .card:nth-child(2), .summary-cards > *:nth-child(2), .portfolio-summary > *:nth-child(2), .stats-grid > *:nth-child(2) { animation-delay: 0.06s; }
+.grid > .card:nth-child(3), .summary-cards > *:nth-child(3), .portfolio-summary > *:nth-child(3), .stats-grid > *:nth-child(3) { animation-delay: 0.10s; }
+.grid > .card:nth-child(4), .summary-cards > *:nth-child(4), .portfolio-summary > *:nth-child(4), .stats-grid > *:nth-child(4) { animation-delay: 0.14s; }
+.grid > .card:nth-child(5), .summary-cards > *:nth-child(5), .portfolio-summary > *:nth-child(5), .stats-grid > *:nth-child(5) { animation-delay: 0.18s; }
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Light mode fixes for account UI and modals */
+.light-mode #accountDropdown {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+.light-mode #accountDropdown button {
+  color: #000000 !important;
+}
+.light-mode #accountDropdown button:hover {
+  background: rgba(0,0,0,0.05) !important;
+}
+.light-mode .modal-content,
+.light-mode #modalContent {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+/* Unified UI utilities (consistent across all pages) */
+:root { --u-ease: cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Page-load reveal */
+.u-fade-in-up { animation: uFadeInUp 0.5s var(--u-ease) both; }
+@keyframes uFadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hover micro-interactions */
+.u-hover-lift { transition: transform 0.25s var(--u-ease), box-shadow 0.25s var(--u-ease); }
+.u-hover-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.light-mode .u-hover-lift:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
+
+/* Soft shadows that adapt to theme */
+.u-soft-shadow { box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+.light-mode .u-soft-shadow { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+/* Button shimmer effect */
+.u-btn-shimmer { position: relative; overflow: hidden; }
+.u-btn-shimmer::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -120%; width: 120%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.35), rgba(255,255,255,0));
+  transform: skewX(-20deg); transition: left 0.6s var(--u-ease); pointer-events: none;
+}
+.u-btn-shimmer:hover::after { left: 120%; }
+
+/* Navigation underline enhancer */
+.u-nav-underline { position: relative; }
+.u-nav-underline::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.5), rgba(255,255,255,0));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--u-ease); opacity: 0.6;
+}
+.light-mode .u-nav-underline::after { opacity: 0.3; }
+.u-nav-underline:hover::after, .u-nav-underline.active::after { transform: scaleX(1); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .u-fade-in-up, .u-hover-lift { animation: none !important; transition: none !important; }
+}
+
+/* Light mode fixes for account UI and modals */
+.light-mode #accountDropdown {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
+.light-mode #accountDropdown button {
+  color: #000000 !important;
+}
+.light-mode #accountDropdown button:hover {
+  background: rgba(0,0,0,0.05) !important;
+}
+.light-mode .modal-content,
+.light-mode #modalContent {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+}
